@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffrd.example.com/schemas/landcover/production-item-schema.json",
+  "title": "FFRD Land Cover Production Item Schema",
+  "description": "JSON Schema for validating FFRD Land Cover Production Item objects containing processed land cover raster data for a HU4 watershed",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "stac_extensions",
+    "type",
+    "id",
+    "geometry",
+    "bbox",
+    "properties",
+    "links",
+    "assets"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version"
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "pattern": "projection"
+          }
+        },
+        {
+          "contains": {
+            "pattern": "raster"
+          }
+        },
+        {
+          "contains": {
+            "pattern": "file"
+          }
+        }
+      ],
+      "description": "STAC extensions used, must include projection, raster, and file extensions"
+    },
+    "type": {
+      "type": "string",
+      "const": "Feature",
+      "description": "GeoJSON Feature type"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^landcover-production-(full|low)-res-[0-9]{4}$",
+      "description": "Unique item identifier in format landcover-production-{resolution}-XXXX where XXXX is HU4 code"
+    },
+    "geometry": {
+      "$ref": "definitions.json#/$defs/geometry",
+      "description": "GeoJSON geometry of the item's footprint"
+    },
+    "bbox": {
+      "$ref": "definitions.json#/$defs/bbox",
+      "description": "Bounding box of the item"
+    },
+    "properties": {
+      "type": "object",
+      "required": [
+        "datetime",
+        "title",
+        "description",
+        "hu4_code",
+        "hu4_name",
+        "classification_system",
+        "class_count",
+        "gsd",
+        "proj:epsg",
+        "proj:wkt2"
+      ],
+      "properties": {
+        "datetime": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Nominal datetime of the item"
+        },
+        "start_datetime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start datetime of temporal coverage"
+        },
+        "end_datetime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End datetime of temporal coverage"
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the item was created"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the item was last updated"
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable title"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description"
+        },
+        "hu4_code": {
+          "$ref": "definitions.json#/$defs/hu4_code",
+          "description": "4-digit HU4 watershed code"
+        },
+        "hu4_name": {
+          "type": "string",
+          "description": "Name of the HU4 watershed"
+        },
+        "classification_system": {
+          "$ref": "definitions.json#/$defs/classification_system",
+          "description": "Land cover classification system used"
+        },
+        "class_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of land cover classes in the raster"
+        },
+        "gsd": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Ground sample distance in meters"
+        },
+        "proj:epsg": {
+          "type": "integer",
+          "const": 5070,
+          "description": "EPSG code for CONUS Albers Equal Area"
+        },
+        "proj:wkt2": {
+          "type": "string",
+          "description": "Well-Known Text representation of CRS"
+        },
+        "proj:shape": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Shape of the raster [rows, columns]"
+        },
+        "proj:transform": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 6,
+          "description": "Affine transform coefficients"
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/link"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": { "rel": { "const": "self" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "root" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "parent" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "collection" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "derived_from" } },
+            "required": ["rel"]
+          }
+        }
+      ],
+      "description": "Links to related resources, must include derived_from link to provenance"
+    },
+    "assets": {
+      "type": "object",
+      "required": ["landcover"],
+      "properties": {
+        "landcover": {
+          "allOf": [
+            { "$ref": "definitions.json#/$defs/asset" },
+            {
+              "properties": {
+                "type": {
+                  "const": "image/tiff; application=geotiff; profile=cloud-optimized"
+                },
+                "roles": {
+                  "type": "array",
+                  "allOf": [
+                    { "contains": { "const": "data" } },
+                    { "contains": { "const": "landcover" } }
+                  ]
+                },
+                "raster:bands": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "definitions.json#/$defs/raster_band"
+                  },
+                  "minItems": 1
+                },
+                "file:size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "file:checksum": {
+                  "type": "string"
+                }
+              },
+              "required": ["raster:bands"]
+            }
+          ],
+          "description": "Land cover raster asset with band information"
+        },
+        "thumbnail": {
+          "allOf": [
+            { "$ref": "definitions.json#/$defs/asset" },
+            {
+              "properties": {
+                "type": {
+                  "enum": ["image/png", "image/jpeg"]
+                },
+                "roles": {
+                  "type": "array",
+                  "contains": {
+                    "const": "thumbnail"
+                  }
+                }
+              }
+            }
+          ],
+          "description": "Thumbnail image asset"
+        },
+        "metadata": {
+          "allOf": [
+            { "$ref": "definitions.json#/$defs/asset" },
+            {
+              "properties": {
+                "type": {
+                  "const": "application/json"
+                },
+                "roles": {
+                  "type": "array",
+                  "contains": {
+                    "const": "metadata"
+                  }
+                }
+              }
+            }
+          ],
+          "description": "Detailed metadata asset"
+        }
+      },
+      "description": "Assets associated with this production item"
+    }
+  }
+}

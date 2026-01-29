@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffrd.example.com/schemas/validation-collection-schema.json",
+  "title": "FFRD Terrain Validation Collection Schema",
+  "description": "JSON Schema for validating FFRD Terrain Validation STAC Collection objects",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "license",
+    "extent",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "type": {
+      "type": "string",
+      "const": "Collection"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^dem-validation-collection$",
+      "description": "Collection identifier"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "contains": { "const": "Validation" }
+    },
+    "license": {
+      "type": "string"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/provider"
+      }
+    },
+    "extent": {
+      "$ref": "definitions.json#/$defs/extent"
+    },
+    "summaries": {
+      "type": "object",
+      "properties": {
+        "proj:epsg": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "validation_point_count": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "integer", "minimum": 0 },
+            "maximum": { "type": "integer" }
+          }
+        },
+        "accuracy_tolerance_ft": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" }
+          }
+        },
+        "point_classifiers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["QL2-compliant", "QL1-compliant", "QL0-compliant", "Non-compliant"]
+          }
+        },
+        "rmse_overall": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" }
+          }
+        },
+        "percent_within_tolerance": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "number", "minimum": 0, "maximum": 100 },
+            "maximum": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        }
+      }
+    },
+    "item_assets": {
+      "type": "object",
+      "properties": {
+        "validation_points": {
+          "type": "object",
+          "required": ["title", "type", "roles"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "type": { "const": "application/geo+json" },
+            "roles": {
+              "type": "array",
+              "contains": { "const": "data" }
+            },
+            "table:columns": {
+              "type": "array",
+              "items": { "$ref": "definitions.json#/$defs/table_column" }
+            }
+          }
+        },
+        "variance_full_resolution": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "type": { "const": "application/json" },
+            "roles": { "type": "array" }
+          }
+        },
+        "variance_low_resolution": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "type": { "const": "application/json" },
+            "roles": { "type": "array" }
+          }
+        },
+        "validation_report": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "type": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "contains": { "const": "metadata" }
+            }
+          }
+        }
+      }
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "definitions.json#/$defs/asset"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/link" },
+      "contains": {
+        "properties": { "rel": { "const": "self" } },
+        "required": ["rel"]
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffrd.example.com/schemas/terrain-catalog-schema.json",
+  "title": "FFRD Terrain Catalog Schema",
+  "description": "JSON Schema for validating FFRD Terrain STAC Catalog objects",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version"
+    },
+    "type": {
+      "type": "string",
+      "const": "Catalog",
+      "description": "STAC object type"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique identifier for the catalog"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title of the catalog"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Detailed description of the catalog"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Keywords describing the catalog content"
+    },
+    "license": {
+      "type": "string",
+      "description": "License of the data"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provider"
+      },
+      "description": "Organizations that provide the data"
+    },
+    "extent": {
+      "$ref": "#/$defs/extent",
+      "description": "Spatial and temporal extent of the catalog"
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "STAC extensions used in the catalog"
+    },
+    "conformsTo": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "Conformance classes the catalog adheres to"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/link"
+      },
+      "contains": {
+        "properties": {
+          "rel": { "const": "self" }
+        },
+        "required": ["rel"]
+      },
+      "description": "Links to related resources"
+    }
+  },
+  "$defs": {
+    "provider": {
+      "type": "object",
+      "required": ["name", "roles"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the provider organization"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["licensor", "producer", "processor", "host"]
+          },
+          "minItems": 1,
+          "description": "Roles of the provider"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the provider"
+        }
+      }
+    },
+    "extent": {
+      "type": "object",
+      "required": ["spatial", "temporal"],
+      "properties": {
+        "spatial": {
+          "type": "object",
+          "required": ["bbox"],
+          "properties": {
+            "bbox": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 6
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "temporal": {
+          "type": "object",
+          "required": ["interval"],
+          "properties": {
+            "interval": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": ["string", "null"],
+                  "format": "date-time"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["rel", "href"],
+      "properties": {
+        "rel": {
+          "type": "string",
+          "description": "Relationship type"
+        },
+        "href": {
+          "type": "string",
+          "description": "URL or relative path to the linked resource"
+        },
+        "type": {
+          "type": "string",
+          "description": "Media type of the linked resource"
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable title of the link"
+        }
+      }
+    }
+  }
+}

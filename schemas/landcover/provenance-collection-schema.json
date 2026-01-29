@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffrd.example.com/schemas/landcover/provenance-collection-schema.json",
+  "title": "FFRD Land Cover Provenance Collection Schema",
+  "description": "JSON Schema for validating FFRD Land Cover Provenance Collection objects that track source data lineage",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "license",
+    "extent",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version"
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "contains": {
+        "pattern": "projection"
+      },
+      "description": "STAC extensions used, must include projection extension"
+    },
+    "type": {
+      "type": "string",
+      "const": "Collection",
+      "description": "STAC object type"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^landcover-provenance$",
+      "description": "Unique identifier for the provenance collection"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title of the collection"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Detailed description of the provenance collection"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "contains": {
+        "const": "provenance"
+      },
+      "uniqueItems": true,
+      "description": "Keywords describing the collection content"
+    },
+    "license": {
+      "type": "string",
+      "description": "License of the data"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/provider"
+      },
+      "description": "Organizations that provide the data"
+    },
+    "extent": {
+      "$ref": "definitions.json#/$defs/extent",
+      "description": "Spatial and temporal extent of the collection"
+    },
+    "summaries": {
+      "type": "object",
+      "properties": {
+        "source_count": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "integer", "minimum": 0 },
+            "maximum": { "type": "integer", "minimum": 0 }
+          },
+          "description": "Range of source dataset counts per item"
+        },
+        "authority_localities": {
+          "type": "array",
+          "items": {
+            "$ref": "definitions.json#/$defs/authority_locality"
+          },
+          "description": "Data authority localities represented"
+        },
+        "classification_system": {
+          "type": "array",
+          "items": {
+            "$ref": "definitions.json#/$defs/classification_system"
+          },
+          "description": "Classification systems used"
+        },
+        "proj:epsg": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "contains": {
+            "const": 5070
+          },
+          "description": "EPSG codes used, typically CONUS Albers (5070)"
+        }
+      },
+      "description": "Summary statistics for the collection"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/link"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": { "rel": { "const": "self" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "root" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "parent" } },
+            "required": ["rel"]
+          }
+        }
+      ],
+      "description": "Links to related resources including parent catalog and child items"
+    }
+  }
+}

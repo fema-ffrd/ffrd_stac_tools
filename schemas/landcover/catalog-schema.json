@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffrd.example.com/schemas/landcover/catalog-schema.json",
+  "title": "FFRD Land Cover Catalog Schema",
+  "description": "JSON Schema for validating FFRD Land Cover STAC Catalog objects",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version"
+    },
+    "type": {
+      "type": "string",
+      "const": "Catalog",
+      "description": "STAC object type"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^ffrd-landcover-catalog$",
+      "description": "Unique identifier for the catalog"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title of the catalog"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Detailed description of the catalog"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "contains": {
+        "const": "Land Cover"
+      },
+      "uniqueItems": true,
+      "description": "Keywords describing the catalog content"
+    },
+    "license": {
+      "type": "string",
+      "description": "License of the data"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/provider"
+      },
+      "description": "Organizations that provide the data"
+    },
+    "extent": {
+      "$ref": "definitions.json#/$defs/extent",
+      "description": "Spatial and temporal extent of the catalog"
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "STAC extensions used in the catalog"
+    },
+    "conformsTo": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "Conformance classes the catalog adheres to"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/link"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": { "rel": { "const": "self" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "root" } },
+            "required": ["rel"]
+          }
+        }
+      ],
+      "description": "Links to related resources including child collections"
+    }
+  }
+}

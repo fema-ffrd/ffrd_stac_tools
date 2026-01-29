@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffrd.example.com/schemas/production-item-schema.json",
+  "title": "FFRD Terrain Production Item Schema",
+  "description": "JSON Schema for validating FFRD Terrain Production DEM STAC Item objects",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "geometry",
+    "bbox",
+    "properties",
+    "links",
+    "assets"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "type": {
+      "type": "string",
+      "const": "Feature"
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "allOf": [
+        { "contains": { "pattern": "projection" } },
+        { "contains": { "pattern": "raster" } },
+        { "contains": { "pattern": "file" } }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^production-(full-res|low-res)-item-[0-9]{4}$",
+      "description": "Item identifier following pattern production-{resolution}-item-{HU4}"
+    },
+    "geometry": {
+      "$ref": "definitions.json#/$defs/geometry"
+    },
+    "bbox": {
+      "$ref": "definitions.json#/$defs/bbox"
+    },
+    "properties": {
+      "type": "object",
+      "required": [
+        "datetime",
+        "proj:epsg",
+        "hu4",
+        "hu_name",
+        "gsd",
+        "vertical_datum",
+        "vertical_units"
+      ],
+      "properties": {
+        "datetime": {
+          "oneOf": [
+            { "type": "string", "format": "date-time" },
+            { "type": "null" }
+          ]
+        },
+        "start_datetime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end_datetime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "proj:epsg": {
+          "type": "integer",
+          "const": 5070,
+          "description": "EPSG:5070 NAD83 / Conus Albers"
+        },
+        "proj:wkt2": {
+          "type": "string"
+        },
+        "proj:transform": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 6,
+          "maxItems": 9
+        },
+        "proj:shape": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "hu4": {
+          "$ref": "definitions.json#/$defs/hu4_code"
+        },
+        "hu_name": {
+          "type": "string",
+          "description": "Hydrologic Unit name"
+        },
+        "version": {
+          "$ref": "definitions.json#/$defs/version"
+        },
+        "gsd": {
+          "type": "number",
+          "enum": [1, 3, 10, 30],
+          "description": "Ground sample distance in meters"
+        },
+        "vertical_datum": {
+          "type": "string",
+          "const": "NAVD88"
+        },
+        "vertical_units": {
+          "type": "string",
+          "const": "US Survey Feet"
+        },
+        "min_elevation": {
+          "type": "number",
+          "description": "Minimum elevation value in vertical units"
+        },
+        "max_elevation": {
+          "type": "number",
+          "description": "Maximum elevation value in vertical units"
+        },
+        "mean_elevation": {
+          "type": "number",
+          "description": "Mean elevation value in vertical units"
+        },
+        "processing_status": {
+          "$ref": "definitions.json#/$defs/processing_status"
+        },
+        "storage_size_gb": {
+          "type": "number",
+          "description": "Storage size in gigabytes"
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/link" },
+      "allOf": [
+        {
+          "contains": {
+            "properties": { "rel": { "const": "self" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "collection" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "root" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "parent" } },
+            "required": ["rel"]
+          }
+        }
+      ]
+    },
+    "assets": {
+      "type": "object",
+      "required": ["dem"],
+      "properties": {
+        "dem": {
+          "type": "object",
+          "required": ["href", "type", "title", "raster:bands"],
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "const": "image/tiff; application=geotiff; profile=cloud-optimized" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "contains": { "const": "data" }
+            },
+            "proj:epsg": { "type": "integer" },
+            "proj:transform": {
+              "type": "array",
+              "items": { "type": "number" }
+            },
+            "proj:shape": {
+              "type": "array",
+              "items": { "type": "integer" }
+            },
+            "raster:bands": {
+              "type": "array",
+              "items": { "$ref": "definitions.json#/$defs/raster_band" },
+              "minItems": 1
+            },
+            "file:size": {
+              "type": "integer",
+              "description": "File size in bytes"
+            },
+            "file:checksum": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]+$"
+            }
+          }
+        },
+        "thumbnail": {
+          "type": "object",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string", "pattern": "^image/" },
+            "title": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "contains": { "const": "thumbnail" }
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "const": "application/json" },
+            "title": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "contains": { "const": "metadata" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

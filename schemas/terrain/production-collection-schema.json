@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffrd.example.com/schemas/production-collection-schema.json",
+  "title": "FFRD Terrain Production Collection Schema",
+  "description": "JSON Schema for validating FFRD Terrain Production STAC Collection objects (parent, full-resolution, low-resolution)",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "license",
+    "extent",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "type": {
+      "type": "string",
+      "const": "Collection"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^dem-production(-full-resolution|-low-resolution)?-collection$",
+      "description": "Collection identifier"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "contains": { "const": "DEM" }
+    },
+    "license": {
+      "type": "string"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/provider"
+      }
+    },
+    "extent": {
+      "$ref": "definitions.json#/$defs/extent"
+    },
+    "summaries": {
+      "type": "object",
+      "properties": {
+        "proj:epsg": {
+          "type": "array",
+          "items": { 
+            "type": "integer",
+            "enum": [5070, 3857, 4269]
+          }
+        },
+        "gsd": {
+          "type": "array",
+          "items": { "type": "number" }
+        },
+        "vertical_datum": {
+          "type": "array",
+          "items": { "const": "NAVD88" }
+        },
+        "vertical_units": {
+          "type": "array",
+          "items": { "const": "US Survey Feet" }
+        },
+        "processing_status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["planned", "in-progress", "completed", "published"]
+          }
+        },
+        "min_elevation": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" }
+          }
+        },
+        "max_elevation": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" }
+          }
+        },
+        "storage_size_gb": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" }
+          }
+        }
+      }
+    },
+    "item_assets": {
+      "type": "object",
+      "properties": {
+        "dem": {
+          "type": "object",
+          "required": ["title", "type", "roles"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "type": { "const": "image/tiff; application=geotiff; profile=cloud-optimized" },
+            "roles": {
+              "type": "array",
+              "contains": { "const": "data" }
+            },
+            "raster:bands": {
+              "type": "array",
+              "items": { "$ref": "definitions.json#/$defs/raster_band" }
+            }
+          }
+        },
+        "thumbnail": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "type": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "contains": { "const": "thumbnail" }
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "type": { "const": "application/json" },
+            "roles": {
+              "type": "array",
+              "contains": { "const": "metadata" }
+            }
+          }
+        }
+      }
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "definitions.json#/$defs/asset"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/link" },
+      "contains": {
+        "properties": { "rel": { "const": "self" } },
+        "required": ["rel"]
+      }
+    }
+  }
+}

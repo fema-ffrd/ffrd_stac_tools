@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffrd.example.com/schemas/provenance-collection-schema.json",
+  "title": "FFRD Terrain Provenance Collection Schema",
+  "description": "JSON Schema for validating FFRD Terrain Provenance STAC Collection objects",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "license",
+    "extent",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "type": {
+      "type": "string",
+      "const": "Collection"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^dem-provenance-collection$",
+      "description": "Collection identifier"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "contains": { "const": "Provenance" }
+    },
+    "license": {
+      "type": "string"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/provider"
+      }
+    },
+    "extent": {
+      "$ref": "definitions.json#/$defs/extent"
+    },
+    "summaries": {
+      "type": "object",
+      "properties": {
+        "proj:epsg": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "authority_locality": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["city", "county/parish", "council of governments", "state agency", "national agency"]
+          }
+        },
+        "is_source_paywalled": {
+          "type": "array",
+          "items": { "type": "boolean" }
+        },
+        "is_source_tiled": {
+          "type": "array",
+          "items": { "type": "boolean" }
+        },
+        "raster_priority_level": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "integer", "minimum": 1 },
+            "maximum": { "type": "integer", "maximum": 10 }
+          }
+        },
+        "source_x_resolution": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" }
+          }
+        },
+        "source_y_resolution": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" }
+          }
+        },
+        "vertical_variance_reported": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" }
+          }
+        }
+      }
+    },
+    "item_assets": {
+      "type": "object",
+      "properties": {
+        "provenance_table": {
+          "type": "object",
+          "required": ["title", "type", "roles"],
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "type": { "const": "application/json" },
+            "roles": {
+              "type": "array",
+              "contains": { "const": "metadata" }
+            },
+            "table:columns": {
+              "type": "array",
+              "items": { "$ref": "definitions.json#/$defs/table_column" }
+            }
+          }
+        },
+        "provenance_layer": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "type": { "const": "application/geo+json" },
+            "roles": { "type": "array" }
+          }
+        },
+        "study_boundary": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "type": { "const": "application/geo+json" },
+            "roles": { "type": "array" }
+          }
+        }
+      }
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "definitions.json#/$defs/asset"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/link" },
+      "contains": {
+        "properties": { "rel": { "const": "self" } },
+        "required": ["rel"]
+      }
+    }
+  }
+}

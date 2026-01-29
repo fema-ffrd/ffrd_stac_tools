@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffrd.example.com/schemas/landcover/classification-collection-schema.json",
+  "title": "FFRD Land Cover Classification Collection Schema",
+  "description": "JSON Schema for validating FFRD Land Cover Classification Collection objects that define land cover class definitions and Manning's roughness coefficients",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "license",
+    "extent",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version"
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "contains": {
+        "pattern": "table"
+      },
+      "description": "STAC extensions used, must include table extension"
+    },
+    "type": {
+      "type": "string",
+      "const": "Collection",
+      "description": "STAC object type"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^landcover-classification$",
+      "description": "Unique identifier for the classification collection"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title of the collection"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Detailed description of the classification collection"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "classification"
+          }
+        },
+        {
+          "contains": {
+            "const": "Manning's n"
+          }
+        }
+      ],
+      "uniqueItems": true,
+      "description": "Keywords describing the collection content, must include classification and Manning's n"
+    },
+    "license": {
+      "type": "string",
+      "description": "License of the data"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/provider"
+      },
+      "description": "Organizations that provide the data"
+    },
+    "extent": {
+      "$ref": "definitions.json#/$defs/extent",
+      "description": "Spatial and temporal extent of the collection"
+    },
+    "summaries": {
+      "type": "object",
+      "properties": {
+        "classification_system": {
+          "type": "array",
+          "items": {
+            "$ref": "definitions.json#/$defs/classification_system"
+          },
+          "description": "Classification systems represented"
+        },
+        "class_count": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": "integer", "minimum": 1 },
+            "maximum": { "type": "integer", "minimum": 1 }
+          },
+          "description": "Range of land cover class counts per item"
+        },
+        "roughness_source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Sources of Manning's roughness coefficient values"
+        }
+      },
+      "description": "Summary statistics for the collection"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "definitions.json#/$defs/link"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": { "rel": { "const": "self" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "root" } },
+            "required": ["rel"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "parent" } },
+            "required": ["rel"]
+          }
+        }
+      ],
+      "description": "Links to related resources including parent catalog and child items"
+    }
+  }
+}
