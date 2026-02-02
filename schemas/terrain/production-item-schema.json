@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ffrd.example.com/schemas/production-item-schema.json",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/production-item-schema.json",
   "title": "FFRD Terrain Production Item Schema",
   "description": "JSON Schema for validating FFRD Terrain Production DEM STAC Item objects",
   "type": "object",

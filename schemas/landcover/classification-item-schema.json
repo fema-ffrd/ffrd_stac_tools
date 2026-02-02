@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ffrd.example.com/schemas/landcover/classification-item-schema.json",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/landcover/classification-item-schema.json",
   "title": "FFRD Land Cover Classification Item Schema",
   "description": "JSON Schema for validating FFRD Land Cover Classification Item objects containing land cover class definitions and Manning's roughness coefficients lookup tables",
   "type": "object",

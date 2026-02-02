@@ -51,11 +51,13 @@ Install dev dependencies:
 <summary> Release checklist </summary>
 
 ### Branching
+
 - Merge all changes (features and bugfixes) into `dev`
 - Check out a new release branch with name `release/x.x.x`
 - If readthedocs latest is tracking dev, verify build manually.
 
 ### PyPi Versioning
+
 - Update version in `version.py`
 - Update docs
  - Double check dostrings are updated
@@ -64,6 +66,7 @@ Install dev dependencies:
  - Should anything be changed on read the docs?
 
 ### Pull Requests
+
 - Submit PR to `main`.
 - Write draft release notes and save as draft release
     - https://github.com/Dewberry/****/releases
@@ -71,6 +74,7 @@ Install dev dependencies:
 - Update `dev` branch by submitting a PR from `main` to `dev` after the release.
 
 ### Verify
+
 - Double check pypi
 - Delete stale branches
 </details>

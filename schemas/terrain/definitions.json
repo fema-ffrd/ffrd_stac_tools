@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ffrd.example.com/schemas/definitions.json",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/definitions.json",
   "title": "FFRD Terrain STAC Common Definitions",
   "description": "Shared JSON Schema definitions for FFRD Terrain STAC objects",
   "$defs": {

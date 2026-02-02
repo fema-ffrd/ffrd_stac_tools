@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ffrd.example.com/schemas/landcover/provenance-collection-schema.json",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/landcover/provenance-collection-schema.json",
   "title": "FFRD Land Cover Provenance Collection Schema",
   "description": "JSON Schema for validating FFRD Land Cover Provenance Collection objects that track source data lineage",
   "type": "object",

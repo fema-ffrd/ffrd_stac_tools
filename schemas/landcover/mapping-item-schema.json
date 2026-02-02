@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ffrd.example.com/schemas/landcover/mapping-item-schema.json",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/landcover/mapping-item-schema.json",
   "title": "FFRD Land Cover Mapping Item Schema",
   "description": "JSON Schema for validating FFRD Land Cover Mapping Item objects containing web-optimized tiled land cover data for a HU4 watershed",
   "type": "object",
