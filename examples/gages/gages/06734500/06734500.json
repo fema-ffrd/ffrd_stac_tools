@@ -1,0 +1,467 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "id": "06734500",
+  "properties": {
+    "datetime": "2026-01-07T13:35:08.841269Z",
+    "start_datetime": "1947-05-06T00:00:00Z",
+    "end_datetime": "1955-09-29T00:00:00Z",
+    "version": "1.0.0",
+    "proj:code": "EPSG:4326",
+    "usgs_gage:drain_area_sqmi": 15.8,
+    "daily_values": {
+      "begin_date": "1947-05-06",
+      "end_date": "1955-09-29"
+    },
+    "site_retrieved": "2026-01-07T13:35:08.603683",
+    "usgs_gage:monitoring_id": "USGS-06734500",
+    "usgs_gage:station_name": "FISH CREEK NEAR ESTES PARK, CO.",
+    "usgs_gage:state_code": "08",
+    "usgs_gage:state_name": "Colorado",
+    "usgs_gage:county_code": "069",
+    "usgs_gage:county_name": "Larimer County",
+    "usgs_gage:site_type_code": "ST",
+    "usgs_gage:site_type": "Stream",
+    "usgs_gage:huc12": "101900060206",
+    "usgs_gage:district_code": "08",
+    "usgs_gage:altitude_ft": 7475.8,
+    "usgs_gage:altitude_accuracy_ft": 15.0,
+    "usgs_gage:altitude_method_code": "U",
+    "usgs_gage:altitude_method_name": "Unknown.",
+    "usgs_gage:vertical_datum": "NGVD29",
+    "usgs_gage:vertical_datum_name": "National Geodetic Vertical Datum of 1929",
+    "usgs_gage:horizontal_datum": "NAD27",
+    "usgs_gage:horizontal_datum_name": "North American Datum of 1927",
+    "usgs_gage:coordinate_accuracy": "Accurate to + or - 5 sec.",
+    "usgs_gage:time_zone": "MST",
+    "usgs_gage:uses_daylight_savings": true,
+    "gage:source": [
+      "USGS"
+    ],
+    "gage:huc4": "1019",
+    "gage:huc10": null,
+    "gage:is_daily_streamflow": true,
+    "gage:is_daily_stage": null,
+    "gage:is_instantaneous_streamflow": null,
+    "gage:reporting_interval": null,
+    "gage:instantaneous_flow_start": null,
+    "gage:instantaneous_flow_end": null,
+    "gage:flooding_source": null,
+    "calibration:used": null,
+    "calibration:notes": null,
+    "calibration:category": null,
+    "FFRD:project_title": "trinity",
+    "FFRD:project_start": "2023",
+    "FFRD:project_end": "2025",
+    "FFRD:project_status": "started"
+  },
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -105.4938863,
+      40.36859486
+    ]
+  },
+  "links": [
+    {
+      "rel": "via",
+      "href": "https://waterdata.usgs.gov/nwis/inventory/?site_no=06734500",
+      "title": "USGS NWIS Site Information",
+      "accessed": "2026-01-07T13:35:08.603683"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-06734500",
+      "type": "application/geo+json",
+      "title": "USGS NWIS Monitoring Location (OGC API)",
+      "usgs_gage:monitoring_id": "USGS-06734500",
+      "accessed": "2026-01-07T13:35:08.603683"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?limit=1000&skipGeometry=true&computation_period_identifier=Daily&monitoring_location_id=USGS-06734500",
+      "type": "application/geo+json",
+      "title": "USGS Time-Series Metadata — Daily Parameters (OGC API)",
+      "usgs_gage:monitoring_id": "USGS-06734500",
+      "accessed": "2026-01-07T13:35:08.603683"
+    },
+    {
+      "rel": "related",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?limit=10000&skipGeometry=true&monitoring_location_id=USGS-06734500&time=1947-05-06T00:00:00Z/1955-09-29T23:59:59Z&f=html",
+      "type": "text/html",
+      "title": "USGS Field Measurements — Tabular View (WDFN / OGC API)",
+      "usgs_gage:monitoring_id": "USGS-06734500",
+      "accessed": "2026-01-07T13:35:08.603683",
+      "query:start_date": "1947-05-06",
+      "query:end_date": "1955-09-29"
+    },
+    {
+      "rel": "related",
+      "href": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-06734500?f=json",
+      "type": "application/json",
+      "title": "NLDI Hydrologic Network Linked Data — NWIS Site Feature",
+      "usgs_gage:monitoring_id": "USGS-06734500",
+      "accessed": "2026-01-07T13:35:08.603683"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?limit=50000&skipGeometry=true&parameter_code=00060&monitoring_location_id=USGS-06734500&time=1947-05-06T00:00:00Z/1955-09-29T23:59:59Z",
+      "type": "application/geo+json",
+      "title": "USGS Daily Streamflow Records — Discharge (OGC API)",
+      "usgs_gage:monitoring_id": "USGS-06734500",
+      "accessed": "2026-01-07T13:35:08.603683",
+      "query:start_date": "1947-05-06",
+      "query:end_date": "1955-09-29"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?limit=50000&skipGeometry=true&parameter_code=00060&monitoring_location_id=USGS-06734500",
+      "type": "application/geo+json",
+      "title": "USGS Continuous Streamflow — Discharge / IV (OGC API)",
+      "usgs_gage:parameter_code": "00060",
+      "usgs_gage:monitoring_id": "USGS-06734500",
+      "accessed": "2026-01-07T13:35:08.603683"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?limit=50000&skipGeometry=true&parameter_code=00065&monitoring_location_id=USGS-06734500",
+      "type": "application/geo+json",
+      "title": "USGS Continuous Gage Height — Water Surface Elevation / IV (OGC API)",
+      "usgs_gage:parameter_code": "00065",
+      "usgs_gage:monitoring_id": "USGS-06734500",
+      "accessed": "2026-01-07T13:35:08.603683"
+    },
+    {
+      "rel": "related",
+      "href": "https://waterdata.usgs.gov/monitoring-location/USGS-06734500",
+      "type": "text/html",
+      "title": "USGS Water Data for the Nation — Monitoring Location Page",
+      "usgs_gage:monitoring_id": "USGS-06734500",
+      "accessed": "2026-01-07T13:35:08.603683"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?limit=10000&skipGeometry=true&monitoring_location_id=USGS-06734500&time=1947-05-06T00:00:00Z/1955-09-29T23:59:59Z",
+      "type": "application/geo+json",
+      "title": "USGS Field Measurements — Stage and Discharge (OGC API)",
+      "usgs_gage:monitoring_id": "USGS-06734500",
+      "accessed": "2026-01-07T13:35:08.603683",
+      "query:start_date": "1947-05-06",
+      "query:end_date": "1955-09-29"
+    },
+    {
+      "rel": "related",
+      "href": "../../ras-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-RAS Hydraulic Model — FFRD Trinity (placeholder)",
+      "_placeholder": true
+    },
+    {
+      "rel": "related",
+      "href": "../../hms-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-HMS Hydrologic Model — FFRD Trinity (placeholder)",
+      "_placeholder": true
+    }
+  ],
+  "assets": {
+    "flow_stats": {
+      "href": "./06734500-flow-stats.pq",
+      "type": "application/x-parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Flow Statistics",
+      "description": "Parquet file containing USGS streamflow statistics (daily-values summary) for the gage site including mean, median, minimum, maximum, and percentile flows.",
+      "table:columns": [
+        {
+          "name": "statistic_cd",
+          "type": "str",
+          "description": "USGS statistic code (e.g., 00001=max, 00003=mean)"
+        },
+        {
+          "name": "statistic_nm",
+          "type": "str",
+          "description": "USGS statistic name"
+        },
+        {
+          "name": "value_cfs",
+          "type": "float",
+          "description": "Streamflow statistic value (cubic feet per second)"
+        },
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        }
+      ]
+    },
+    "flow_statistics_plot": {
+      "href": "./06734500-flow-stats.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Flow Statistics Plot",
+      "description": "PNG visualization of the flow duration curve and streamflow statistics."
+    },
+    "annual_maxima_series": {
+      "href": "./06734500-ams.pq",
+      "type": "application/x-parquet",
+      "file:values": [
+        {
+          "values": [
+            2
+          ],
+          "summary": "2-year return period: ~26 CFS (Log-Pearson Type III estimate)"
+        },
+        {
+          "values": [
+            5
+          ],
+          "summary": "5-year return period: ~90 CFS (Log-Pearson Type III estimate)"
+        },
+        {
+          "values": [
+            10
+          ],
+          "summary": "10-year return period: ~189 CFS (Log-Pearson Type III estimate)"
+        },
+        {
+          "values": [
+            25
+          ],
+          "summary": "25-year return period: ~447 CFS (Log-Pearson Type III estimate)"
+        },
+        {
+          "values": [
+            50
+          ],
+          "summary": "50-year return period: ~812 CFS (Log-Pearson Type III estimate)"
+        },
+        {
+          "values": [
+            100
+          ],
+          "summary": "100-year return period: ~1428 CFS (Log-Pearson Type III estimate)"
+        },
+        {
+          "values": [
+            500
+          ],
+          "summary": "500-year return period: ~4856 CFS (Log-Pearson Type III estimate)"
+        }
+      ],
+      "roles": [
+        "data"
+      ],
+      "title": "Annual Maxima Series (AMS)",
+      "description": "Parquet file containing the Annual Maxima Series (AMS) for flood frequency analysis. Includes embedded flood frequency estimates (Log-Pearson Type III) for return periods 2, 5, 10, 25, 50, 100, and 500 years in file:values.",
+      "table:columns": [
+        {
+          "name": "year",
+          "type": "int",
+          "description": "Water year of the annual peak"
+        },
+        {
+          "name": "peak_va",
+          "type": "float",
+          "description": "Annual maximum peak streamflow (cubic feet per second)"
+        },
+        {
+          "name": "peak_dt",
+          "type": "str",
+          "description": "Date of annual peak (ISO 8601)"
+        },
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        }
+      ]
+    },
+    "ams_plot": {
+      "href": "./06734500-ams.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Annual Maxima Series Plot",
+      "description": "PNG visualization of the annual maximum peak streamflow time series."
+    },
+    "ams_seasons_plot": {
+      "href": "./06734500-ams-seasonal.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "AMS Seasonal Plot",
+      "description": "PNG visualization of the seasonality of annual maximum streamflow events."
+    },
+    "ams_LPIII_plot": {
+      "href": "./06734500-ams-lpiii.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "AMS Log-Pearson Type III Fit Plot",
+      "description": "PNG visualization of the Log-Pearson Type III (LPIII) flood frequency curve fitted to the annual maxima series, per Bulletin 17C methodology."
+    },
+    "rating_curve": {
+      "href": "./06734500-rating-curve.csv",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ],
+      "title": "Rating Curve",
+      "description": "Tabular file containing the USGS stage-discharge rating curve for this gage site. Maps gage height (stage, ft) to discharge (cfs). Accepted formats: CSV, JSON, YAML, TOML, or Excel. File naming convention: {site_no}-rating-curve.{ext}. Source: USGS NWIS Rating Table — https://waterdata.usgs.gov/nwis/measurements/?site_no={site_no}&agency_cd=USGS&format=rdb_rating",
+      "table:columns": [
+        {
+          "name": "indep_var",
+          "type": "float",
+          "description": "Independent variable: gage height / stage (ft, NGVD29 or NAVD88)"
+        },
+        {
+          "name": "dep_var",
+          "type": "float",
+          "description": "Dependent variable: discharge (cubic feet per second)"
+        },
+        {
+          "name": "shift",
+          "type": "float",
+          "description": "Shift applied to rating table (ft); 0 when no shift is active"
+        },
+        {
+          "name": "point_type",
+          "type": "str",
+          "description": "Rating point type: M=measured, E=extended beyond observed record"
+        },
+        {
+          "name": "curve_no",
+          "type": "str",
+          "description": "USGS rating number identifying the active rating revision"
+        }
+      ]
+    },
+    "rating_curve_plot": {
+      "href": "./06734500-rating-curve.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail",
+        "overview"
+      ],
+      "title": "Rating Curve Plot",
+      "description": "PNG visualization of the stage-discharge rating curve for this gage site showing the relationship between gage height (ft) and discharge (cfs)."
+    },
+    "field_measurements_flow": {
+      "href": "./06734500-field-measurements-flow.csv",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ],
+      "title": "Field Measurements — Discharge",
+      "description": "Tabular file containing USGS discrete field measurements of streamflow discharge (cfs) for this gage site. These are manually-measured values collected during site visits and used to calibrate and verify continuous sensor ratings. Accepted formats: CSV, JSON, YAML, TOML, or Excel. File naming convention: {site_no}-field-measurements-flow.{ext}. Source: USGS NWIS Field Measurements — https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?monitoring-location={site_no}",
+      "table:columns": [
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        },
+        {
+          "name": "measurement_dt",
+          "type": "str",
+          "description": "Date and time of field measurement (ISO 8601)"
+        },
+        {
+          "name": "discharge_va",
+          "type": "float",
+          "description": "Measured streamflow discharge (cfs)"
+        },
+        {
+          "name": "measured_rating_diff",
+          "type": "float",
+          "description": "Percent difference between measured and rated discharge"
+        },
+        {
+          "name": "measurement_rating_code",
+          "type": "str",
+          "description": "Quality code: E=Excellent, G=Good, F=Fair, P=Poor"
+        },
+        {
+          "name": "control_type_cd",
+          "type": "str",
+          "description": "Channel control conditions at time of measurement"
+        },
+        {
+          "name": "measurement_no",
+          "type": "str",
+          "description": "USGS sequential measurement number for this site"
+        }
+      ]
+    },
+    "field_measurements_stage": {
+      "href": "./06734500-field-measurements-stage.csv",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ],
+      "title": "Field Measurements — Stage",
+      "description": "Tabular file containing USGS discrete field measurements of gage height / stage (ft) for this gage site, collected during site visits. Stage data is used to calibrate continuous gage height sensors and validate the rating curve. Accepted formats: CSV, JSON, YAML, TOML, or Excel. File naming convention: {site_no}-field-measurements-stage.{ext}. Source: USGS NWIS Field Measurements — https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?monitoring-location={site_no}",
+      "table:columns": [
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        },
+        {
+          "name": "measurement_dt",
+          "type": "str",
+          "description": "Date and time of field measurement (ISO 8601)"
+        },
+        {
+          "name": "gage_height_va",
+          "type": "float",
+          "description": "Recorded gage height / stage (ft) at time of measurement"
+        },
+        {
+          "name": "gage_height_cd",
+          "type": "str",
+          "description": "Gage height qualifier code (V=valid, E=estimated)"
+        },
+        {
+          "name": "measurement_no",
+          "type": "str",
+          "description": "USGS sequential measurement number for this site"
+        }
+      ]
+    }
+  },
+  "bbox": [
+    -105.4938863,
+    40.36859486,
+    -105.4938863,
+    40.36859486
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "collection": "gages"
+}

@@ -1,0 +1,30 @@
+{
+  "title": "FFRD Job Aid: Terrain Data Processing and Quality Standards",
+  "description": "Comprehensive guidance for processing, validating, and cataloging terrain elevation data including LiDAR, DEM production, quality assessment, and metadata standards for flood risk detection applications.",
+  "document_type": "technical_guidance",
+  "version": "1.0.0",
+  "publication_date": "2025-05-20",
+  "authors": [
+    "Future of Flood Risk Detection (FFRD) GIS Team"
+  ],
+  "topics": [
+    "Terrain Processing",
+    "LiDAR Data",
+    "DEM Production",
+    "Quality Assessment",
+    "Elevation Accuracy",
+    "STAC Metadata Standards",
+    "COG Generation"
+  ],
+  "abstract": "This job aid provides standardized procedures for processing, validating, and cataloging terrain elevation data for use in flood risk detection applications. It covers LiDAR processing workflows, DEM production specifications, quality assessment protocols, accuracy validation, metadata standards, Cloud Optimized GeoTIFF (COG) generation, and STAC catalog requirements to ensure consistency across FFRD terrain datasets.",
+  "sections": [
+    "Terrain Data Sources",
+    "LiDAR Processing Workflows",
+    "DEM Production Specifications",
+    "Quality Assessment Protocols",
+    "Accuracy Validation Procedures",
+    "COG Generation Standards",
+    "STAC Metadata Requirements",
+    "Provenance Documentation"
+  ]
+}

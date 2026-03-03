@@ -1,0 +1,343 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Feature",
+  "id": "levee-nld-1605561002",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -97.06,
+      32.99
+    ]
+  },
+  "bbox": [
+    -97.14,
+    32.93,
+    -96.98,
+    33.05
+  ],
+  "properties": {
+    "title": "Denton Creek System",
+    "description": "Complete dataset collection for the Denton Creek System (NLD ID: 1605561002) located in Lewisville, Denton County, Texas. This FEMA-accredited levee system provides flood protection along Denton Creek. The collection includes infrastructure metadata, structural characteristics, risk assessments, inspection records, segments, and operational datasets. Each component is represented as a separate STAC item enabling precise spatial-temporal representation and seamless integration with USACE National Levee Database APIs.",
+    "datetime": null,
+    "start_datetime": "1970-01-01T00:00:00Z",
+    "end_datetime": null,
+    "created": "2026-02-10T00:00:00Z",
+    "updated": "2026-02-10T00:00:00Z",
+    "version": "1.0.0",
+    "proj:epsg": 4326,
+    "nld:system_id": "1605561002",
+    "nld:system_name": "Denton Creek System",
+    "nld:location": "Lewisville, Denton County, Texas",
+    "nld:waterway": "Denton Creek",
+    "nld:flood_source": "Denton Creek",
+    "nld:system_length_miles": 2.0071058165923197,
+    "nld:levee_length_miles": 2.0071058165923197,
+    "nld:floodwall_length_miles": null,
+    "nld:leveed_area_sqmi": 1.00804997921613,
+    "nld:population_protected": 6815,
+    "nld:structures_protected": 669,
+    "nld:financial_risk": 882540007,
+    "nld:facility_count": 2,
+    "nld:is_federal": true,
+    "nld:is_usace": false,
+    "nld:owner": "Denton County Levee Improvement District",
+    "nld:sponsor": "Denton County Levee Improvement District",
+    "nld:sponsor_types": "Public Utility",
+    "nld:sponsor_roles": "Owner / sponsor",
+    "nld:responsible_organization": "Texas",
+    "nld:authorization_category": "Locally Constructed, Locally Operated and Maintained",
+    "nld:primary_purpose": "Flood Risk Reduction",
+    "nld:operational_status": "Active",
+    "nld:accredited": true,
+    "nld:fema_accreditation_rating": "Accredited Levee System",
+    "nld:fema_accreditation_comment": "Several FIRM Effective Dates",
+    "nld:lsac_rating": "Not Screened",
+    "nld:rip_status": "Not Enrolled",
+    "nld:overtopping_ace": ".0002",
+    "nld:system_type": "Levee System",
+    "nld:segment_count": 1,
+    "nld:state": "Texas",
+    "nld:counties": [
+      "Dallas County, TX",
+      "Denton County, TX"
+    ],
+    "nld:city": "Lewisville",
+    "nld:congressional_districts": "24, 26",
+    "nld:fema_region": "6",
+    "nld:usace_district": "Fort Worth",
+    "nld:usace_division": "Southwestern Division",
+    "nld:huc4": "Trinity",
+    "nld:data_updated": "2026-01-26T00:00:00Z",
+    "nld:last_edited": "2026-01-26",
+    "nld:summary_fields_last_edited": "2024-03-27T14:32:35.000Z",
+    "nld:floodplain_management": "FEMA Region 6",
+    "nld:people_breakdown_am": 2596,
+    "nld:people_breakdown_pm": 6815,
+    "nld:building_breakdown": "Commercial - 132; Industrial - 7; Public - 12; Residential - 518",
+    "nld:structure_breakdown": "Colleges and Universities - 1; Schools - 1",
+    "nld:facilities_breakdown": "NUTONE INCORPORATED | VSPONE |",
+    "nld:communities_breakdown": "Coppell city, TX; Denton County, TX; Lewisville city, TX",
+    "nld:crop_breakdown": "Other Hay/Non Alfalfa: 2.45; Winter Wheat: 2; Oats: .89; Corn: .67; Sorghum: .44",
+    "FFRD:project_title": "trinity",
+    "FFRD:project_start": "2023",
+    "FFRD:project_end": "2025",
+    "FFRD:project_status": "started",
+    "sci:citation": "U.S. Army Corps of Engineers (USACE). National Levee Database (NLD). https://levees.sec.usace.army.mil/"
+  },
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json"
+  ],
+  "assets": {
+    "nld_system_info": {
+      "href": "https://levees.sec.usace.army.mil/api-local/system/1605561002/detail",
+      "type": "application/json",
+      "title": "NLD System Information",
+      "description": "Complete National Levee Database system metadata including characteristics, risk classification, inspection dates, and operational status",
+      "roles": [
+        "metadata",
+        "general-info"
+      ],
+      "nld:system_id": "1605561002"
+    },
+    "nld_segments": {
+      "href": "https://levees.sec.usace.army.mil/api-local/segments?systemId=1605561002",
+      "type": "application/json",
+      "title": "NLD Levee Segments",
+      "description": "Individual levee segments that make up the system with their specific characteristics and conditions",
+      "roles": [
+        "data",
+        "structural-info"
+      ],
+      "nld:system_id": "1605561002"
+    },
+    "nld_route": {
+      "href": "https://levees.sec.usace.army.mil/api-local/system/1605561002/route",
+      "type": "application/json",
+      "title": "NLD System Route",
+      "description": "Spatial route/alignment of the levee system",
+      "roles": [
+        "data",
+        "vector"
+      ],
+      "nld:system_id": "1605561002"
+    },
+    "nld_leveed_areas": {
+      "href": "https://levees.sec.usace.army.mil/api-local/leveed-areas?systemId=1605561002",
+      "type": "application/json",
+      "title": "NLD Leveed Areas",
+      "description": "Geographic boundaries of areas protected by the levee system",
+      "roles": [
+        "data",
+        "vector"
+      ],
+      "nld:system_id": "1605561002"
+    },
+    "nld_leveed_areas_geojson": {
+      "href": "https://levees.sec.usace.army.mil/api-local/leveed-areas-1605561002.geojson",
+      "type": "application/geo+json",
+      "title": "NLD Leveed Areas GeoJSON",
+      "description": "GeoJSON representation of protected areas",
+      "roles": [
+        "data",
+        "vector"
+      ],
+      "nld:system_id": "1605561002"
+    },
+    "nld_external_risk": {
+      "href": "https://levees.sec.usace.army.mil/api-local/systems/external-risk/1605561002",
+      "type": "application/json",
+      "title": "NLD External Risk Data",
+      "description": "External risk assessment data for the levee system",
+      "roles": [
+        "data",
+        "risk-assessment"
+      ],
+      "nld:system_id": "1605561002"
+    },
+    "nld_high_level_risk": {
+      "href": "https://levees.sec.usace.army.mil/api-local/system/1605561002/high-level-risk-assessments",
+      "type": "application/json",
+      "title": "NLD High-Level Risk Assessments",
+      "description": "High-level risk assessment data and screening results",
+      "roles": [
+        "data",
+        "risk-assessment"
+      ],
+      "nld:system_id": "1605561002"
+    },
+    "nld_screenings": {
+      "href": "https://levees.sec.usace.army.mil/api-local/system/1605561002/screenings",
+      "type": "application/json",
+      "title": "NLD Screening Data",
+      "description": "Levee screening assessment results",
+      "roles": [
+        "data",
+        "risk-assessment"
+      ],
+      "nld:system_id": "1605561002"
+    },
+    "structural_information": {
+      "href": "./levee_1605561002_structural_info.parquet",
+      "type": "application/x-parquet",
+      "title": "Structural Information",
+      "description": "Physical and hydraulic characteristics including crest elevations, cross-sections, and embankment details",
+      "roles": [
+        "data",
+        "structural-info"
+      ],
+      "file:size": 12288,
+      "table:row_count": 1,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "risk_data": {
+      "href": "./levee_1605561002_risk_assessment.parquet",
+      "type": "application/x-parquet",
+      "title": "Risk Assessment Data",
+      "description": "Comprehensive risk assessment including consequence estimates and hazard potential",
+      "roles": [
+        "data",
+        "risk-assessment"
+      ],
+      "file:size": 8192,
+      "table:row_count": 1,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "segments_geojson": {
+      "href": "./levee_1605561002_segments.geojson",
+      "type": "application/geo+json",
+      "title": "Levee Segments GeoJSON",
+      "description": "Spatial representation of individual levee segments with attributes",
+      "roles": [
+        "data",
+        "vector"
+      ],
+      "file:size": 24576,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "protected_area_boundary": {
+      "href": "./levee_1605561002_protected_area.geojson",
+      "type": "application/geo+json",
+      "title": "Protected Area Boundary",
+      "description": "Polygon representing the area protected by the levee system",
+      "roles": [
+        "data",
+        "vector"
+      ],
+      "file:size": 16384,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "inspection_summary": {
+      "href": "./levee_1605561002_inspection_summary.json",
+      "type": "application/json",
+      "title": "Inspection Summary",
+      "description": "Summary of recent inspections, findings, and remediation status",
+      "roles": [
+        "metadata",
+        "inspection"
+      ],
+      "file:size": 4096,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "system_profile": {
+      "href": "./levee_1605561002_profile.png",
+      "type": "image/png",
+      "title": "Levee Profile Visualization",
+      "description": "Cross-sectional profile showing levee geometry and design characteristics",
+      "roles": [
+        "overview",
+        "visualization"
+      ],
+      "file:size": 102400,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "modeling_guidance": {
+      "href": "../shared/ffrd_job_aid_modeling_levees.pdf",
+      "type": "application/pdf",
+      "title": "FFRD Job Aid - Modeling Levees",
+      "description": "Guidance document for modeling levee systems in flood risk assessments",
+      "roles": [
+        "metadata",
+        "documentation"
+      ],
+      "version": "1.0.0",
+      "sci:citation": "FFRD Technical Team (2025). FFRD Job Aid: Levee Modeling Standards. Future of Flood Risk Detection.",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "data_capture_requirements": {
+      "href": "../shared/ffrd_job_aid_data_capture_requirements.pdf",
+      "type": "application/pdf",
+      "title": "FFRD Job Aid - Data Capture Requirements",
+      "description": "Requirements and standards for levee data capture and documentation",
+      "roles": [
+        "metadata",
+        "documentation"
+      ],
+      "version": "1.0.0",
+      "sci:citation": "FFRD Field Operations Team (2025). FFRD Job Aid: Levee Data Capture Requirements. Future of Flood Risk Detection.",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FFRD Levees Catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FFRD Levees Catalog"
+    },
+    {
+      "rel": "self",
+      "href": "./item.json",
+      "type": "application/geo+json",
+      "title": "Denton Creek System"
+    },
+    {
+      "rel": "related",
+      "href": "../ras-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-RAS Model (placeholder)",
+      "_placeholder": true
+    },
+    {
+      "rel": "related",
+      "href": "../hms-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-HMS Hydrologic Model — FFRD Trinity (placeholder)",
+      "_placeholder": true
+    }
+  ]
+}

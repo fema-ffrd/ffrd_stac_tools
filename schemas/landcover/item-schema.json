@@ -1,0 +1,656 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/landcover/item-schema.json",
+  "title": "FFRD Land Cover Item Schema",
+  "description": "JSON Schema for validating a FFRD Land Cover STAC Feature item. Each item represents a complete land cover dataset assembly for one FFRD project and HU4 watershed. The item consolidates: provenance documentation of source datasets, production classification rasters at full (10 m) and low (30 m) resolution, the NLCD-to-Manning's roughness classification lookup table, study area boundary, and web-optimized mapping tiles — all as rich assets with detailed per-asset properties.",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "geometry",
+    "bbox",
+    "properties",
+    "assets",
+    "links",
+    "stac_extensions"
+  ],
+  "additionalProperties": true,
+  "properties": {
+
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version."
+    },
+
+    "type": {
+      "type": "string",
+      "const": "Feature",
+      "description": "GeoJSON feature type — always 'Feature' for STAC items."
+    },
+
+    "id": {
+      "type": "string",
+      "pattern": "^landcover-",
+      "description": "Unique item identifier. Must begin with 'landcover-'. Recommended pattern: landcover-{project}-{hu4}."
+    },
+
+    "geometry": {
+      "description": "GeoJSON geometry for the land cover extent. May be a Polygon or null only if the extent spans the full globe.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "coordinates"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon"]
+            },
+            "coordinates": { "type": "array" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+
+    "bbox": {
+      "type": "array",
+      "oneOf": [
+        { "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+        { "items": { "type": "number" }, "minItems": 6, "maxItems": 6 }
+      ],
+      "description": "Bounding box [west, south, east, north] in WGS84 (EPSG:4326)."
+    },
+
+    "stac_extensions": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "allOf": [
+        { "contains": { "const": "https://stac-extensions.github.io/projection/v2.0.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/raster/v2.0.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/file/v2.1.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/storage/v2.0.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/table/v1.2.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/version/v1.2.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/scientific/v1.0.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/web-map-links/v1.2.0/schema.json" } }
+      ],
+      "description": "STAC extension URIs. Must include projection, raster, file, storage, table, version, scientific, and web-map-links extensions."
+    },
+
+    "properties": {
+      "type": "object",
+      "required": [
+        "datetime",
+        "version",
+        "hu4",
+        "hu_name",
+        "classification_system",
+        "source_dataset",
+        "class_count",
+        "processing_status",
+        "proj:epsg",
+        "sci:citation",
+        "FFRD:project_title",
+        "FFRD:project_start",
+        "FFRD:project_end",
+        "FFRD:project_status"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Human-readable title of the land cover item."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Narrative description of the land cover datasets included in this item."
+        },
+        "datetime": {
+          "type": ["string", "null"],
+          "description": "Primary observation/production datetime (ISO 8601). Use null if start_datetime and end_datetime are specified instead."
+        },
+        "start_datetime": {
+          "type": "string",
+          "description": "Start of the temporal extent of the source datasets (ISO 8601)."
+        },
+        "end_datetime": {
+          "type": ["string", "null"],
+          "description": "End of the temporal extent of the source datasets (ISO 8601), or null for ongoing."
+        },
+        "created": {
+          "type": "string",
+          "description": "Date-time the STAC item was created (ISO 8601)."
+        },
+        "updated": {
+          "type": "string",
+          "description": "Date-time the STAC item was last updated (ISO 8601)."
+        },
+        "version": {
+          "type": "string",
+          "description": "Semantic version of the land cover dataset assembly."
+        },
+        "proj:epsg": {
+          "type": "integer",
+          "description": "Primary EPSG code for the production rasters. Typically 5070 (NAD83 / Conus Albers)."
+        },
+        "hu4": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$",
+          "description": "Four-digit HUC-4 watershed code (e.g. '1201')."
+        },
+        "hu_name": {
+          "type": "string",
+          "description": "Name of the HUC-4 watershed (e.g. 'San Jacinto')."
+        },
+        "classification_system": {
+          "type": "string",
+          "description": "Land cover classification system applied to the datasets (e.g. 'Anderson Land Cover Classification System')."
+        },
+        "source_dataset": {
+          "type": "string",
+          "description": "Primary source dataset name (e.g. 'NLCD 2021')."
+        },
+        "source_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of source datasets contributing to the land cover assembly."
+        },
+        "authority_localities": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Jurisdiction scope(s) of the managing authorities for source datasets."
+        },
+        "class_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of land cover classes present in the production rasters."
+        },
+        "min_resolution_m": {
+          "type": "number",
+          "description": "Finest spatial resolution in meters across all production rasters."
+        },
+        "max_resolution_m": {
+          "type": "number",
+          "description": "Coarsest spatial resolution in meters across all production rasters."
+        },
+        "processing_status": {
+          "type": "string",
+          "enum": ["not-started", "in-progress", "completed", "failed"],
+          "description": "Production processing status of the land cover datasets."
+        },
+        "storage_size_gb": {
+          "type": "number",
+          "description": "Approximate total storage size in gigabytes for all data assets."
+        },
+        "sci:citation": {
+          "type": "string",
+          "description": "Preferred citation string for the datasets (scientific extension)."
+        },
+        "sci:doi": {
+          "type": "string",
+          "description": "DOI for the datasets (scientific extension)."
+        },
+        "sci:publications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["citation"],
+            "properties": { "citation": { "type": "string" } }
+          },
+          "description": "Related publications (scientific extension)."
+        },
+        "FFRD:project_title": {
+          "type": "string",
+          "description": "FFRD project name (e.g. 'trinity')."
+        },
+        "FFRD:project_start": {
+          "type": "string",
+          "description": "Year the FFRD project started."
+        },
+        "FFRD:project_end": {
+          "type": "string",
+          "description": "Expected year the FFRD project ends."
+        },
+        "FFRD:project_status": {
+          "type": "string",
+          "enum": ["not-started", "started", "complete"],
+          "description": "Current status of the FFRD project."
+        }
+      }
+    },
+
+    "assets": {
+      "type": "object",
+      "required": [
+        "landcover_full_res",
+        "landcover_low_res",
+        "classification_table",
+        "provenance_table",
+        "study_boundary"
+      ],
+      "additionalProperties": true,
+      "description": "Asset dictionary. Required assets are the full- and low-resolution production rasters, the classification lookup table, the provenance table, and the study boundary.",
+      "properties": {
+
+        "landcover_full_res": {
+          "$ref": "#/$defs/raster_asset",
+          "description": "Full-resolution (10 m) land cover classification raster in EPSG:5070 (COG).",
+          "properties": {
+            "gsd": { "type": "number", "description": "Ground sample distance in meters (10 m for full-res)." },
+            "classification_system": { "type": "string" },
+            "source_dataset": { "type": "string" },
+            "class_count": { "type": "integer" },
+            "processing_status": { "type": "string" },
+            "storage_size_gb": { "type": "number" }
+          }
+        },
+
+        "landcover_full_res_thumbnail": {
+          "$ref": "#/$defs/image_asset",
+          "description": "Rendered color thumbnail image for the full-resolution land cover raster."
+        },
+
+        "landcover_full_res_metadata": {
+          "$ref": "#/$defs/json_asset",
+          "description": "Processing provenance metadata and per-class statistics for the full-resolution raster."
+        },
+
+        "landcover_low_res": {
+          "$ref": "#/$defs/raster_asset",
+          "description": "Low-resolution (30 m) land cover classification raster in EPSG:5070 (COG).",
+          "properties": {
+            "gsd": { "type": "number", "description": "Ground sample distance in meters (30 m for low-res)." },
+            "classification_system": { "type": "string" },
+            "source_dataset": { "type": "string" },
+            "class_count": { "type": "integer" },
+            "processing_status": { "type": "string" },
+            "storage_size_gb": { "type": "number" }
+          }
+        },
+
+        "landcover_low_res_thumbnail": {
+          "$ref": "#/$defs/image_asset",
+          "description": "Rendered color thumbnail image for the low-resolution land cover raster."
+        },
+
+        "landcover_low_res_metadata": {
+          "$ref": "#/$defs/json_asset",
+          "description": "Processing provenance metadata and per-class statistics for the low-resolution raster."
+        },
+
+        "classification_table": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles", "table:columns"],
+          "additionalProperties": true,
+          "description": "NLCD-to-Manning's roughness coefficient lookup table (JSON). Documents nominal, lower-bound, and upper-bound roughness values for each Anderson Land Cover class.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string", "const": "application/json" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "data" }
+            },
+            "classification_system": { "type": "string" },
+            "source_dataset": { "type": "string" },
+            "class_count": { "type": "integer", "minimum": 1 },
+            "roughness_source": {
+              "type": "string",
+              "enum": ["Literature", "Calibrated", "Default"],
+              "description": "Provenance of the Manning's n values."
+            },
+            "table:columns": {
+              "type": "array",
+              "minItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["name", "type"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "type": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+
+        "provenance_table": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles", "table:columns"],
+          "additionalProperties": true,
+          "description": "JSON table recording the lineage of each source land cover dataset. Documents managing authority, study dates, horizontal projection, resolution, and accessibility for each contributing dataset.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string", "const": "application/json" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "provenance" }
+            },
+            "source_count": { "type": "integer", "minimum": 1 },
+            "authority_localities": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "classification_system": { "type": "string" },
+            "min_resolution_m": { "type": "number" },
+            "max_resolution_m": { "type": "number" },
+            "start_datetime": { "type": "string" },
+            "end_datetime": { "type": ["string", "null"] },
+            "table:columns": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["name", "type"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "type": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+
+        "study_boundary": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles"],
+          "additionalProperties": true,
+          "description": "GeoJSON polygon defining the study area boundary used to clip and mask source land cover datasets during production.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string", "const": "application/geo+json" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "extent" }
+            },
+            "proj:epsg": { "type": "integer" },
+            "hu4": { "type": "string", "pattern": "^[0-9]{4}$" },
+            "hu_name": { "type": "string" }
+          }
+        },
+
+        "mapping_full_res_cog": { "$ref": "#/$defs/mapping_raster_asset" },
+        "mapping_full_res_tile_index": { "$ref": "#/$defs/tile_index_asset" },
+        "mapping_full_res_xyz_tiles": { "$ref": "#/$defs/xyz_tile_asset" },
+        "mapping_low_res_cog": { "$ref": "#/$defs/mapping_raster_asset" },
+        "mapping_low_res_tile_index": { "$ref": "#/$defs/tile_index_asset" },
+        "mapping_low_res_xyz_tiles": { "$ref": "#/$defs/xyz_tile_asset" },
+
+        "modeling_guidance": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles"],
+          "additionalProperties": true,
+          "description": "FFRD Job Aid document for land cover classification processing standards and modeling integration.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "documentation" }
+            },
+            "version": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "links": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/link" },
+      "allOf": [
+        {
+          "contains": {
+            "properties": { "rel": { "const": "root" } },
+            "required": ["rel"]
+          },
+          "description": "Must have a root link pointing to the FFRD Land Cover Catalog."
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "parent" } },
+            "required": ["rel"]
+          },
+          "description": "Must have a parent link pointing to the FFRD Land Cover Catalog."
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "self" } },
+            "required": ["rel"]
+          },
+          "description": "Must have a self link."
+        }
+      ],
+      "description": "Navigation links. Must include root (catalog), parent (catalog), and self. May include derived_from (source dataset), via (data provider), and related (associated model items)."
+    }
+  },
+
+  "$defs": {
+
+    "storage_props": {
+      "type": "object",
+      "properties": {
+        "storage:platform": { "type": "string", "description": "Cloud-storage platform (e.g. 'aws-s3')." },
+        "storage:region": { "type": "string", "description": "Cloud region (e.g. 'us-east-1')." },
+        "storage:tier": { "type": "string", "description": "Storage tier (e.g. 'STANDARD')." },
+        "storage:requester_pays": { "type": "boolean", "description": "Whether the requester pays for data egress." }
+      }
+    },
+
+    "raster_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles", "raster:bands", "proj:epsg"],
+      "additionalProperties": true,
+      "properties": {
+        "href": { "type": "string", "description": "URI or relative path to the raster file." },
+        "type": {
+          "type": "string",
+          "const": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "description": "Media type — must be a Cloud-Optimized GeoTIFF."
+        },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "data" }
+        },
+        "proj:epsg": {
+          "type": "integer",
+          "description": "EPSG code for the raster CRS."
+        },
+        "proj:transform": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 9,
+          "maxItems": 9,
+          "description": "Affine transform coefficients [a, b, c, d, e, f, 0, 0, 1]."
+        },
+        "proj:shape": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[rows, cols] pixel dimensions of the raster."
+        },
+        "gsd": {
+          "type": "number",
+          "description": "Ground sample distance in meters.",
+          "minimum": 0
+        },
+        "raster:bands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "data_type"],
+            "properties": {
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "data_type": { "type": "string" },
+              "nodata": { "type": ["number", "null", "string"] },
+              "unit": { "type": "string" },
+              "statistics": {
+                "type": "object",
+                "properties": {
+                  "minimum": { "type": "number" },
+                  "maximum": { "type": "number" },
+                  "mean": { "type": "number" },
+                  "stddev": { "type": "number" },
+                  "valid_percent": { "type": "number", "minimum": 0, "maximum": 100 }
+                }
+              }
+            }
+          }
+        },
+        "file:size": { "type": "integer", "minimum": 0 },
+        "file:checksum": { "type": "string" }
+      }
+    },
+
+    "image_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles"],
+      "additionalProperties": true,
+      "properties": {
+        "href": { "type": "string" },
+        "type": { "type": "string", "enum": ["image/png", "image/jpeg", "image/webp"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "thumbnail" }
+        },
+        "gsd": { "type": "number" },
+        "file:size": { "type": "integer" }
+      }
+    },
+
+    "json_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles"],
+      "additionalProperties": true,
+      "properties": {
+        "href": { "type": "string" },
+        "type": { "type": "string", "const": "application/json" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "metadata" }
+        }
+      }
+    },
+
+    "mapping_raster_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles", "proj:epsg", "raster:bands"],
+      "additionalProperties": true,
+      "description": "Web Mercator (EPSG:3857) COG produced from production land cover for web mapping tile services.",
+      "properties": {
+        "href": { "type": "string" },
+        "type": {
+          "type": "string",
+          "const": "image/tiff; application=geotiff; profile=cloud-optimized"
+        },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "data" }
+        },
+        "proj:epsg": { "type": "integer", "const": 3857 },
+        "gsd": { "type": "number" },
+        "tiling_scheme": { "type": "string" },
+        "tiling_convention": { "type": "string" },
+        "tile_size": { "type": "integer" },
+        "min_zoom": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "max_zoom": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "tile_count": { "type": "integer", "minimum": 0 },
+        "raster:bands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "data_type"],
+            "properties": {
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "data_type": { "type": "string" },
+              "nodata": { "type": ["number", "null", "string"] },
+              "unit": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "tile_index_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles", "proj:epsg"],
+      "additionalProperties": true,
+      "description": "GeoJSON spatial index of all XYZ tiles in a mapping tile set.",
+      "properties": {
+        "href": { "type": "string" },
+        "type": { "type": "string", "const": "application/geo+json" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "metadata" }
+        },
+        "proj:epsg": { "type": "integer" },
+        "gsd": { "type": "number" },
+        "tiling_scheme": { "type": "string" },
+        "tile_size": { "type": "integer" },
+        "min_zoom": { "type": "integer" },
+        "max_zoom": { "type": "integer" }
+      }
+    },
+
+    "xyz_tile_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles"],
+      "additionalProperties": true,
+      "description": "XYZ tile service URL template for displaying land cover in web mapping applications.",
+      "properties": {
+        "href": {
+          "type": "string",
+          "description": "URL template in the format https://.../tiles/{z}/{x}/{y}.png"
+        },
+        "type": { "type": "string", "const": "image/png" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "tiles" }
+        },
+        "gsd": { "type": "number" },
+        "tiling_scheme": { "type": "string" },
+        "tile_size": { "type": "integer" },
+        "min_zoom": { "type": "integer" },
+        "max_zoom": { "type": "integer" }
+      }
+    }
+  }
+}

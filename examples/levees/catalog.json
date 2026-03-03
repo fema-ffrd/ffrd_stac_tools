@@ -1,0 +1,113 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Catalog",
+  "id": "ffrd-levees-v2",
+  "title": "FFRD Levees Catalog",
+  "description": "Catalog of levee systems from the National Levee Database. Each levee system is represented as a STAC Item with comprehensive NLD metadata, spatial data, risk assessments, and supporting documentation. Assets include both NLD API endpoints and local processed datasets.",
+  "keywords": [
+    "Levee",
+    "Flood Control",
+    "Flood Protection",
+    "Hydraulic Structures",
+    "FFRD",
+    "Flood Risk",
+    "USACE",
+    "National Levee Database",
+    "NLD",
+    "Risk Assessment",
+    "Levee Systems"
+  ],
+  "license": "proprietary",
+  "providers": [
+    {
+      "name": "Future of Flood Risk Detection (FFRD)",
+      "roles": [
+        "licensor",
+        "producer",
+        "processor"
+      ],
+      "url": "https://example.com/ffrd"
+    },
+    {
+      "name": "U.S. Army Corps of Engineers",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.usace.army.mil/"
+    },
+    {
+      "name": "National Levee Database",
+      "roles": [
+        "host"
+      ],
+      "url": "https://levees.sec.usace.army.mil/"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1900-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "version": "1.0.0",
+  "sci:citation": "Future of Flood Risk Detection (FFRD) (2026). FFRD Levees Catalog: National Levee Database Integration for Flood Risk Analysis. Version 1.0.0.",
+  "sci:publications": [
+    {
+      "citation": "FFRD Technical Team (2025). FFRD Job Aid: Levee Modeling Standards. Future of Flood Risk Detection."
+    },
+    {
+      "citation": "FFRD Field Operations Team (2025). FFRD Job Aid: Levee Data Capture Requirements. Future of Flood Risk Detection."
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "conformsTo": [
+    "https://api.stacspec.org/v1.0.0/core"
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "FFRD Levees Catalog"
+    },
+    {
+      "rel": "self",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "FFRD Levees Catalog"
+    },
+    {
+      "rel": "child",
+      "href": "./levee-nld-1605561001/item.json",
+      "type": "application/geo+json",
+      "title": "Carrollton-Elm Fork Trinity River System"
+    },
+    {
+      "rel": "child",
+      "href": "./levee-nld-1605561002/item.json",
+      "type": "application/geo+json",
+      "title": "Denton Creek System"
+    }
+  ],
+  "FFRD:project_title": "trinity",
+  "FFRD:project_start": "2023",
+  "FFRD:project_end": "2025",
+  "FFRD:project_status": "started"
+}

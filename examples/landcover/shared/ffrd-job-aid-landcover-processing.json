@@ -1,0 +1,30 @@
+{
+  "title": "FFRD Job Aid: Land Cover Classification and Processing Standards",
+  "description": "Comprehensive guidance for processing, classifying, and cataloging land cover datasets including NLCD integration, custom classification schemes, quality assessment, and metadata standards for flood risk detection applications.",
+  "document_type": "technical_guidance",
+  "version": "1.0.0",
+  "publication_date": "2025-06-01",
+  "authors": [
+    "Future of Flood Risk Detection (FFRD) Remote Sensing Team"
+  ],
+  "topics": [
+    "Land Cover Classification",
+    "NLCD Integration",
+    "Custom Classification Schemes",
+    "Quality Assessment",
+    "Accuracy Validation",
+    "STAC Metadata Standards",
+    "COG Generation"
+  ],
+  "abstract": "This job aid provides standardized procedures for processing, classifying, and cataloging land cover datasets for use in flood risk detection applications. It covers NLCD integration workflows, custom classification development, quality assessment protocols, accuracy validation, metadata standards, Cloud Optimized GeoTIFF (COG) generation, and STAC catalog requirements to ensure consistency across FFRD land cover datasets.",
+  "sections": [
+    "Land Cover Data Sources",
+    "NLCD Integration Workflows",
+    "Custom Classification Development",
+    "Quality Assessment Protocols",
+    "Accuracy Validation Procedures",
+    "COG Generation Standards",
+    "STAC Metadata Requirements",
+    "Provenance Documentation"
+  ]
+}

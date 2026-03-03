@@ -2,15 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/landcover/catalog-schema.json",
   "title": "FFRD Land Cover Catalog Schema",
-  "description": "JSON Schema for validating FFRD Land Cover STAC Catalog objects",
+  "description": "JSON Schema for validating the FFRD Land Cover STAC Catalog. Each catalog item child link points directly to a single FFRD project land cover Feature item that consolidates provenance, production rasters, classification tables, and mapping tiles.",
   "type": "object",
   "required": [
     "stac_version",
     "type",
     "id",
     "description",
-    "links"
+    "links",
+    "stac_extensions",
+    "version",
+    "FFRD:project_title",
+    "FFRD:project_start",
+    "FFRD:project_end",
+    "FFRD:project_status"
   ],
+  "additionalProperties": true,
   "properties": {
     "stac_version": {
       "type": "string",
@@ -24,8 +31,8 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^ffrd-landcover-catalog$",
-      "description": "Unique identifier for the catalog"
+      "pattern": "^ffrd-landcover",
+      "description": "Catalog identifier. Must begin with 'ffrd-landcover'."
     },
     "title": {
       "type": "string",
@@ -38,14 +45,27 @@
     },
     "keywords": {
       "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "contains": {
-        "const": "Land Cover"
-      },
+      "items": { "type": "string" },
+      "contains": { "const": "Land Cover" },
       "uniqueItems": true,
-      "description": "Keywords describing the catalog content"
+      "description": "Keywords describing the catalog content. Must include 'Land Cover'."
+    },
+    "version": {
+      "type": "string",
+      "description": "Catalog version (version STAC extension field)."
+    },
+    "sci:citation": {
+      "type": "string",
+      "description": "Preferred citation string (scientific extension)."
+    },
+    "sci:publications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citation"],
+        "properties": { "citation": { "type": "string" } }
+      },
+      "description": "Related publications (scientific extension)."
     },
     "license": {
       "type": "string",
@@ -64,40 +84,65 @@
     },
     "stac_extensions": {
       "type": "array",
-      "items": {
-        "type": "string",
-        "format": "uri"
-      },
-      "description": "STAC extensions used in the catalog"
+      "items": { "type": "string", "format": "uri" },
+      "description": "STAC extension URIs in use. Must include version and scientific extensions.",
+      "allOf": [
+        { "contains": { "const": "https://stac-extensions.github.io/version/v1.2.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/scientific/v1.0.0/schema.json" } }
+      ]
     },
     "conformsTo": {
       "type": "array",
-      "items": {
-        "type": "string",
-        "format": "uri"
-      },
-      "description": "Conformance classes the catalog adheres to"
+      "items": { "type": "string", "format": "uri" },
+      "description": "STAC API conformance classes."
     },
     "links": {
       "type": "array",
-      "items": {
-        "$ref": "definitions.json#/$defs/link"
-      },
+      "items": { "$ref": "definitions.json#/$defs/link" },
       "allOf": [
-        {
-          "contains": {
-            "properties": { "rel": { "const": "self" } },
-            "required": ["rel"]
-          }
-        },
         {
           "contains": {
             "properties": { "rel": { "const": "root" } },
             "required": ["rel"]
-          }
+          },
+          "description": "Must have a root link."
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "self" } },
+            "required": ["rel"]
+          },
+          "description": "Must have a self link."
+        },
+        {
+          "contains": {
+            "properties": {
+              "rel":  { "const": "child" },
+              "href": { "pattern": "landcover-[a-z0-9-]+/item\\.json$" }
+            },
+            "required": ["rel", "href"]
+          },
+          "description": "Must have at least one child link referencing a land cover Feature item (landcover-{project}-{hu4}/item.json)."
         }
       ],
-      "description": "Links to related resources including child collections"
+      "description": "Navigation links. Child links point directly to land cover Feature items following the pattern landcover-{project}-{hu4}/item.json."
+    },
+    "FFRD:project_title": {
+      "type": "string",
+      "description": "FFRD project name (e.g. 'trinity')."
+    },
+    "FFRD:project_start": {
+      "type": "string",
+      "description": "Year the FFRD project started."
+    },
+    "FFRD:project_end": {
+      "type": "string",
+      "description": "Expected year the FFRD project ends."
+    },
+    "FFRD:project_status": {
+      "type": "string",
+      "enum": ["not-started", "started", "complete"],
+      "description": "Current status of the FFRD project."
     }
   }
 }

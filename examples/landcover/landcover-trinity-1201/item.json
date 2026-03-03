@@ -1,0 +1,506 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Feature",
+  "id": "landcover-trinity-1201",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [-96.0, 29.0],
+        [-94.0, 29.0],
+        [-94.0, 31.0],
+        [-96.0, 31.0],
+        [-96.0, 29.0]
+      ]
+    ]
+  },
+  "bbox": [-96.0, 29.0, -94.0, 31.0],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.2.0/schema.json"
+  ],
+  "properties": {
+    "title": "Land Cover Datasets - San Jacinto (HU4 1201)",
+    "description": "Complete land cover dataset collection for HU4 1201 (San Jacinto) produced for the FFRD Trinity project. Includes provenance documentation of source NLCD datasets, production-ready classification rasters at full (10 m) and low (30 m) resolution projected to EPSG:5070, the NLCD-to-Manning's roughness classification lookup table, and web-optimized mapping tiles at both resolutions for visualization in GIS web services. All datasets are derived from NLCD 2021 and classified using the Anderson Land Cover Classification System for direct use in HEC-RAS and HEC-HMS hydraulic and hydrologic modeling.",
+    "datetime": "2021-06-01T00:00:00Z",
+    "start_datetime": "2019-01-01T00:00:00Z",
+    "end_datetime": null,
+    "created": "2026-02-01T00:00:00Z",
+    "updated": "2026-02-01T00:00:00Z",
+    "version": "1.0.0",
+    "proj:epsg": 5070,
+    "hu4": "1201",
+    "hu_name": "San Jacinto",
+    "classification_system": "Anderson Land Cover Classification System",
+    "source_dataset": "NLCD 2021",
+    "source_count": 2,
+    "authority_localities": ["national agency"],
+    "class_count": 16,
+    "min_resolution_m": 10,
+    "max_resolution_m": 30,
+    "processing_status": "completed",
+    "storage_size_gb": 0.5,
+    "FFRD:project_title": "trinity",
+    "FFRD:project_start": "2023",
+    "FFRD:project_end": "2025",
+    "FFRD:project_status": "started",
+    "sci:citation": "Multi-Resolution Land Characteristics Consortium (MRLC). NLCD 2021: National Land Cover Database. https://www.mrlc.gov/ | Future of Flood Risk Detection (FFRD). FFRD Land Cover Datasets. https://www.fema.gov/flood-maps/tools-resources/risk-map/ffrd"
+  },
+  "assets": {
+    "landcover_full_res": {
+      "href": "./data/landcover_1201_10m.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Full Resolution Land Cover Classification Raster (10 m)",
+      "description": "10-meter resolution land cover classification raster for HU4 1201 projected to EPSG:5070 (NAD83 / Conus Albers). Derived from NLCD 2021 and classified using the Anderson Land Cover Classification System for direct use in hydraulic and hydrologic modeling.",
+      "roles": ["data", "visual"],
+      "proj:epsg": 5070,
+      "proj:transform": [10, 0, 500000, 0, -10, 2000000, 0, 0, 1],
+      "proj:shape": [22240, 22240],
+      "gsd": 10,
+      "raster:bands": [
+        {
+          "name": "landcover_class",
+          "description": "Anderson Land Cover Classification code derived from NLCD 2021",
+          "data_type": "uint8",
+          "nodata": 0,
+          "unit": "classification",
+          "statistics": {
+            "minimum": 11,
+            "maximum": 95,
+            "valid_percent": 98.5
+          }
+        }
+      ],
+      "classification_system": "Anderson Land Cover Classification System",
+      "source_dataset": "NLCD 2021",
+      "class_count": 16,
+      "processing_status": "completed",
+      "storage_size_gb": 0.45,
+      "file:size": 483183820,
+      "file:checksum": "1220abc123def456789",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "landcover_full_res_thumbnail": {
+      "href": "./data/landcover_1201_10m_thumbnail.png",
+      "type": "image/png",
+      "title": "Full Resolution Land Cover Thumbnail (10 m)",
+      "description": "Rendered color thumbnail of the 10-meter land cover classification for HU4 1201",
+      "roles": ["thumbnail"],
+      "gsd": 10,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "landcover_full_res_metadata": {
+      "href": "./data/landcover_1201_10m_metadata.json",
+      "type": "application/json",
+      "title": "Full Resolution Land Cover Processing Metadata (10 m)",
+      "description": "Processing provenance metadata and per-class pixel statistics for the 10-meter land cover raster",
+      "roles": ["metadata"],
+      "gsd": 10,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "landcover_low_res": {
+      "href": "./data/landcover_1201_30m.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Low Resolution Land Cover Classification Raster (30 m)",
+      "description": "30-meter resolution land cover classification raster for HU4 1201 projected to EPSG:5070 (NAD83 / Conus Albers). Resampled from the 10-meter production dataset for use in regional-scale hydrologic modeling applications.",
+      "roles": ["data", "visual"],
+      "proj:epsg": 5070,
+      "proj:transform": [30, 0, 500000, 0, -30, 2000000, 0, 0, 1],
+      "proj:shape": [7413, 7413],
+      "gsd": 30,
+      "raster:bands": [
+        {
+          "name": "landcover_class",
+          "description": "Anderson Land Cover Classification code derived from NLCD 2021",
+          "data_type": "uint8",
+          "nodata": 0,
+          "unit": "classification",
+          "statistics": {
+            "minimum": 11,
+            "maximum": 95,
+            "valid_percent": 98.5
+          }
+        }
+      ],
+      "classification_system": "Anderson Land Cover Classification System",
+      "source_dataset": "NLCD 2021",
+      "class_count": 16,
+      "processing_status": "completed",
+      "storage_size_gb": 0.05,
+      "file:size": 53687091,
+      "file:checksum": "1220def789abc123456",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "landcover_low_res_thumbnail": {
+      "href": "./data/landcover_1201_30m_thumbnail.png",
+      "type": "image/png",
+      "title": "Low Resolution Land Cover Thumbnail (30 m)",
+      "description": "Rendered color thumbnail of the 30-meter land cover classification for HU4 1201",
+      "roles": ["thumbnail"],
+      "gsd": 30,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "landcover_low_res_metadata": {
+      "href": "./data/landcover_1201_30m_metadata.json",
+      "type": "application/json",
+      "title": "Low Resolution Land Cover Processing Metadata (30 m)",
+      "description": "Processing provenance metadata and per-class pixel statistics for the 30-meter land cover raster",
+      "roles": ["metadata"],
+      "gsd": 30,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "classification_table": {
+      "href": "./data/nlcd_classification_table.json",
+      "type": "application/json",
+      "title": "NLCD Default Classification Lookup Table",
+      "description": "JSON lookup table mapping NLCD land cover codes to nominal, lower-bound, and upper-bound Manning's roughness coefficients. Covers 16 Anderson Land Cover classes derived from NLCD 2021. Roughness values are sourced from published hydraulic literature.",
+      "roles": ["metadata", "data"],
+      "classification_system": "Anderson Land Cover Classification System",
+      "source_dataset": "NLCD 2021",
+      "class_count": 16,
+      "roughness_source": "Literature",
+      "table:columns": [
+        {
+          "name": "landcover_code",
+          "type": "integer",
+          "description": "Numeric NLCD land cover classification code"
+        },
+        {
+          "name": "landcover_class",
+          "type": "string",
+          "description": "Anderson Land Cover Classification category label"
+        },
+        {
+          "name": "code_description",
+          "type": "string",
+          "description": "Detailed description of the land cover class"
+        },
+        {
+          "name": "nominal_mannings_roughness",
+          "type": "float",
+          "description": "Default Manning's n-value for hydraulic modeling"
+        },
+        {
+          "name": "lower_bound_mannings_roughness",
+          "type": "float",
+          "description": "Lower-bound Manning's n-value from literature"
+        },
+        {
+          "name": "upper_bound_mannings_roughness",
+          "type": "float",
+          "description": "Upper-bound Manning's n-value from literature"
+        }
+      ],
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "provenance_table": {
+      "href": "./data/provenance_table.json",
+      "type": "application/json",
+      "title": "Land Cover Source Provenance Table",
+      "description": "JSON table recording the lineage of each source land cover dataset contributing to HU4 1201. Documents managing authority, source study dates, source release dates, horizontal projection, spatial resolution, nodata value, tiling status, classification system, and accessibility for each contributing dataset.",
+      "roles": ["metadata", "provenance"],
+      "source_count": 2,
+      "authority_localities": ["national agency"],
+      "classification_system": "Anderson Land Cover Classification System",
+      "min_resolution_m": 30,
+      "max_resolution_m": 30,
+      "start_datetime": "2019-01-01T00:00:00Z",
+      "end_datetime": "2021-12-31T23:59:59Z",
+      "table:columns": [
+        {
+          "name": "file_identifier",
+          "type": "integer",
+          "description": "Unique integer identifier for the source dataset"
+        },
+        {
+          "name": "file_uri",
+          "type": "string",
+          "description": "Relative Linux POSIX path to the file or folder containing source data"
+        },
+        {
+          "name": "managing_authority",
+          "type": "string",
+          "description": "Organization that manages and releases the land cover product"
+        },
+        {
+          "name": "authority_locality",
+          "type": "string",
+          "description": "Jurisdiction scope of the managing authority (e.g., national agency, state agency)"
+        },
+        {
+          "name": "source_study_date",
+          "type": "date",
+          "description": "Date of the field study or observation used to produce the dataset"
+        },
+        {
+          "name": "source_release_date",
+          "type": "date",
+          "description": "Date the dataset was publicly released"
+        },
+        {
+          "name": "report_uri",
+          "type": "string",
+          "description": "URI to a technical report or documentation for the source dataset"
+        },
+        {
+          "name": "source_uri",
+          "type": "string",
+          "description": "URI to the source data download location"
+        },
+        {
+          "name": "legend_uri",
+          "type": "string",
+          "description": "URI to the classification legend or color map for the source dataset"
+        },
+        {
+          "name": "is_source_paywalled",
+          "type": "boolean",
+          "description": "Indicates whether a subscription, license, or fee is required to access the source data"
+        },
+        {
+          "name": "source_horizontal_projection_wkt",
+          "type": "string",
+          "description": "WKT string representing the horizontal coordinate reference system of the source data"
+        },
+        {
+          "name": "source_x_resolution",
+          "type": "float",
+          "description": "Pixel width of the source dataset in native CRS units"
+        },
+        {
+          "name": "source_y_resolution",
+          "type": "float",
+          "description": "Pixel height of the source dataset in native CRS units"
+        },
+        {
+          "name": "source_nodata_value",
+          "type": "float",
+          "description": "No-data fill value used by the source raster dataset"
+        },
+        {
+          "name": "is_source_tiled",
+          "type": "boolean",
+          "description": "Indicates whether the source dataset is delivered as individual tiles"
+        },
+        {
+          "name": "classification_system",
+          "type": "string",
+          "description": "Land cover classification system applied to the source data"
+        }
+      ],
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "study_boundary": {
+      "href": "./data/study_boundary.geojson",
+      "type": "application/geo+json",
+      "title": "Study Area Boundary - San Jacinto (HU4 1201)",
+      "description": "GeoJSON polygon defining the study area boundary for HU4 1201 used to clip and mask source land cover datasets during production processing",
+      "roles": ["extent", "data"],
+      "proj:epsg": 5070,
+      "hu4": "1201",
+      "hu_name": "San Jacinto",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "mapping_full_res_cog": {
+      "href": "./data/tiles/1201/landcover_tiles_10m.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Full Resolution Land Cover Mapping COG (10 m, Web Mercator)",
+      "description": "Cloud-optimized GeoTIFF of full-resolution land cover reprojected to EPSG:3857 (Web Mercator) for seamless display in web mapping applications. Uses WebMercatorQuad tiling scheme at zoom levels 8–14.",
+      "roles": ["data"],
+      "proj:epsg": 3857,
+      "gsd": 10,
+      "tiling_scheme": "WebMercatorQuad",
+      "tiling_convention": "xyz",
+      "tile_size": 256,
+      "min_zoom": 8,
+      "max_zoom": 14,
+      "tile_count": 1250,
+      "raster:bands": [
+        {
+          "name": "landcover_class",
+          "description": "Anderson Land Cover Classification code",
+          "data_type": "uint8",
+          "nodata": 0,
+          "unit": "classification"
+        }
+      ],
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "mapping_full_res_tile_index": {
+      "href": "./data/tiles/1201/tile_index_10m.geojson",
+      "type": "application/geo+json",
+      "title": "Full Resolution Land Cover Tile Index (10 m)",
+      "description": "GeoJSON spatial index of all XYZ tiles available for the full-resolution (10 m) land cover mapping dataset for HU4 1201",
+      "roles": ["metadata"],
+      "proj:epsg": 3857,
+      "gsd": 10,
+      "tiling_scheme": "WebMercatorQuad",
+      "tile_size": 256,
+      "min_zoom": 8,
+      "max_zoom": 14,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "mapping_full_res_xyz_tiles": {
+      "href": "https://tiles.example.com/landcover/1201/{z}/{x}/{y}.png",
+      "type": "image/png",
+      "title": "Full Resolution Land Cover XYZ Tile Service (10 m)",
+      "description": "XYZ tile service URL template for the full-resolution (10 m) land cover classification. Rendered using the Anderson classification color map at zoom levels 8–14.",
+      "roles": ["tiles"],
+      "gsd": 10,
+      "tiling_scheme": "WebMercatorQuad",
+      "tile_size": 256,
+      "min_zoom": 8,
+      "max_zoom": 14
+    },
+    "mapping_low_res_cog": {
+      "href": "./data/tiles/1201/landcover_tiles_30m.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Low Resolution Land Cover Mapping COG (30 m, Web Mercator)",
+      "description": "Cloud-optimized GeoTIFF of low-resolution land cover reprojected to EPSG:3857 (Web Mercator) for quick-loading display in web mapping applications. Uses WebMercatorQuad tiling scheme at zoom levels 6–12.",
+      "roles": ["data"],
+      "proj:epsg": 3857,
+      "gsd": 30,
+      "tiling_scheme": "WebMercatorQuad",
+      "tiling_convention": "xyz",
+      "tile_size": 256,
+      "min_zoom": 6,
+      "max_zoom": 12,
+      "tile_count": 420,
+      "raster:bands": [
+        {
+          "name": "landcover_class",
+          "description": "Anderson Land Cover Classification code",
+          "data_type": "uint8",
+          "nodata": 0,
+          "unit": "classification"
+        }
+      ],
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "mapping_low_res_tile_index": {
+      "href": "./data/tiles/1201/tile_index_30m.geojson",
+      "type": "application/geo+json",
+      "title": "Low Resolution Land Cover Tile Index (30 m)",
+      "description": "GeoJSON spatial index of all XYZ tiles available for the low-resolution (30 m) land cover mapping dataset for HU4 1201",
+      "roles": ["metadata"],
+      "proj:epsg": 3857,
+      "gsd": 30,
+      "tiling_scheme": "WebMercatorQuad",
+      "tile_size": 256,
+      "min_zoom": 6,
+      "max_zoom": 12,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "mapping_low_res_xyz_tiles": {
+      "href": "https://tiles.example.com/landcover-lowres/1201/{z}/{x}/{y}.png",
+      "type": "image/png",
+      "title": "Low Resolution Land Cover XYZ Tile Service (30 m)",
+      "description": "XYZ tile service URL template for the low-resolution (30 m) land cover classification. Rendered using the Anderson classification color map at zoom levels 6–12.",
+      "roles": ["tiles"],
+      "gsd": 30,
+      "tiling_scheme": "WebMercatorQuad",
+      "tile_size": 256,
+      "min_zoom": 6,
+      "max_zoom": 12
+    },
+    "modeling_guidance": {
+      "href": "../shared/ffrd-job-aid-landcover-processing.json",
+      "type": "application/json",
+      "title": "FFRD Job Aid - Land Cover Classification and Processing",
+      "description": "FFRD guidance document for land cover classification processing standards, Manning's roughness assignment, and integration with hydraulic and hydrologic models",
+      "roles": ["metadata", "documentation"],
+      "version": "1.0.0"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FFRD Land Cover Catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FFRD Land Cover Catalog"
+    },
+    {
+      "rel": "self",
+      "href": "./item.json",
+      "type": "application/json",
+      "title": "Land Cover Datasets - San Jacinto (HU4 1201)"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://www.mrlc.gov/data/nlcd-2021-land-cover-conus",
+      "type": "text/html",
+      "title": "NLCD 2021 Land Cover CONUS"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.mrlc.gov/",
+      "type": "text/html",
+      "title": "Multi-Resolution Land Characteristics Consortium (MRLC)"
+    },
+    {
+      "rel": "related",
+      "href": "../../ras-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-RAS Hydraulic Model — FFRD Trinity (placeholder)",
+      "_placeholder": true
+    },
+    {
+      "rel": "related",
+      "href": "../../hms-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-HMS Hydrologic Model — FFRD Trinity (placeholder)",
+      "_placeholder": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/definitions.json",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/terrain/definitions.json",
   "title": "FFRD Terrain STAC Common Definitions",
   "description": "Shared JSON Schema definitions for FFRD Terrain STAC objects",
   "$defs": {
@@ -178,12 +178,12 @@
     },
     "version": {
       "type": "string",
-      "pattern": "^v[0-9]+(\\.[0-9]+)?$",
-      "description": "Version string (e.g., v1.0, v2)"
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version string (e.g., 1.0.0)"
     },
     "processing_status": {
       "type": "string",
-      "enum": ["draft", "in-progress", "complete", "archived"],
+      "enum": ["not-started", "in-progress", "completed", "failed"],
       "description": "Processing status of the item"
     },
     "projection_properties": {
@@ -229,18 +229,22 @@
     "raster_band": {
       "type": "object",
       "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the raster band"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the band"
+        },
         "nodata": {
-          "type": "number",
+          "type": ["number", "null"],
           "description": "NoData value for the band"
         },
         "data_type": {
           "type": "string",
           "enum": ["uint8", "uint16", "int16", "uint32", "int32", "float32", "float64"],
           "description": "Data type of the band"
-        },
-        "spatial_resolution": {
-          "type": "number",
-          "description": "Spatial resolution in meters"
         },
         "unit": {
           "type": "string",
@@ -252,7 +256,8 @@
             "minimum": { "type": ["number", "null"] },
             "maximum": { "type": ["number", "null"] },
             "mean": { "type": ["number", "null"] },
-            "stddev": { "type": ["number", "null"] }
+            "stddev": { "type": ["number", "null"] },
+            "valid_percent": { "type": ["number", "null"] }
           }
         }
       }

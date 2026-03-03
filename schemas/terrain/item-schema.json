@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/terrain/item-schema.json",
+  "title": "FFRD Terrain Item Schema",
+  "description": "JSON Schema for validating a FFRD Terrain STAC Feature item. Each item represents a complete terrain dataset assembly for one FFRD project and HU4 watershed, consolidating: production DEMs at full (variable 0.5–3.0 m GSD) and low (10 m) resolution in NAD83 Conus Albers (EPSG:5070), web-mapping DEMs in Web Mercator (EPSG:3857) at both resolutions, comprehensive provenance documentation for all source datasets, hydraulic structure validation points and variance statistics, the DEM extraction boundary, and processing documentation — all as assets of a single STAC Feature.",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "geometry",
+    "bbox",
+    "properties",
+    "assets",
+    "links",
+    "stac_extensions"
+  ],
+  "additionalProperties": true,
+  "properties": {
+
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version."
+    },
+
+    "type": {
+      "type": "string",
+      "const": "Feature",
+      "description": "GeoJSON feature type — always 'Feature' for STAC items."
+    },
+
+    "id": {
+      "type": "string",
+      "pattern": "^terrain-",
+      "description": "Unique item identifier. Must begin with 'terrain-'. Recommended pattern: terrain-{project}-{hu4}."
+    },
+
+    "geometry": {
+      "description": "GeoJSON geometry covering the terrain study extent.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "coordinates"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon"]
+            },
+            "coordinates": { "type": "array" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+
+    "bbox": {
+      "type": "array",
+      "oneOf": [
+        { "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+        { "items": { "type": "number" }, "minItems": 6, "maxItems": 6 }
+      ],
+      "description": "Bounding box [west, south, east, north] in WGS84 (EPSG:4326)."
+    },
+
+    "stac_extensions": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "allOf": [
+        { "contains": { "const": "https://stac-extensions.github.io/projection/v2.0.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/raster/v2.0.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/file/v2.1.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/storage/v2.0.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/table/v1.2.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/version/v1.2.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/scientific/v1.0.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/web-map-links/v1.2.0/schema.json" } }
+      ],
+      "description": "STAC extension URIs. Must include projection, raster, file, storage, table, version, scientific, and web-map-links extensions."
+    },
+
+    "properties": {
+      "type": "object",
+      "required": [
+        "datetime",
+        "version",
+        "hu4",
+        "hu_name",
+        "proj:epsg",
+        "proj:vertical_datum",
+        "proj:vertical_units",
+        "source_count",
+        "authority_localities",
+        "processing_status",
+        "validation_status",
+        "validation_point_count",
+        "accuracy_tolerance",
+        "full_resolution_rmse",
+        "full_resolution_valid_pct",
+        "low_resolution_rmse",
+        "low_resolution_valid_pct",
+        "sci:citation",
+        "FFRD:project_title",
+        "FFRD:project_start",
+        "FFRD:project_end",
+        "FFRD:project_status"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string", "minLength": 20 },
+        "datetime": { "type": ["string", "null"] },
+        "start_datetime": { "type": "string" },
+        "end_datetime": { "type": ["string", "null"] },
+        "created": { "type": "string" },
+        "updated": { "type": "string" },
+        "version": { "type": "string" },
+        "proj:epsg": {
+          "type": "integer",
+          "const": 5070,
+          "description": "Primary CRS for production DEMs — must be 5070 (NAD83 / Conus Albers)."
+        },
+        "proj:vertical_datum": { "type": "string", "description": "Vertical datum for elevation values (e.g. 'NAVD88')." },
+        "proj:vertical_units": { "type": "string", "description": "Vertical unit of measure (e.g. 'US Survey Feet')." },
+        "hu4": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$",
+          "description": "Four-digit HUC-4 watershed code."
+        },
+        "hu_name": { "type": "string", "description": "Name of the HUC-4 watershed." },
+        "source_count": { "type": "integer", "minimum": 1, "description": "Number of source DEM datasets contributing to the production mosaic." },
+        "authority_localities": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "description": "Governing authority levels represented in source datasets (e.g. county/parish, state agency, national agency)."
+        },
+        "min_source_resolution_m": { "type": "number", "description": "Finest source DEM resolution in meters." },
+        "max_source_resolution_m": { "type": "number", "description": "Coarsest source DEM resolution in meters." },
+        "min_elevation": { "type": "number", "description": "Minimum terrain elevation in production units." },
+        "max_elevation": { "type": "number", "description": "Maximum terrain elevation in production units." },
+        "processing_status": {
+          "type": "string",
+          "enum": ["not-started", "in-progress", "completed", "failed"],
+          "description": "DEM production processing status."
+        },
+        "validation_point_count": { "type": "integer", "minimum": 1, "description": "Total number of hydraulic structure validation points." },
+        "point_classifiers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of hydraulic structure types used as validation points."
+        },
+        "accuracy_tolerance": { "type": "number", "description": "Accepted vertical tolerance in production units (US Survey Feet) for pass/fail classification." },
+        "full_resolution_rmse": { "type": "number", "description": "Root Mean Square Error of vertical deviation for the full-resolution DEM (US Survey Feet)." },
+        "full_resolution_valid_pct": { "type": "number", "minimum": 0, "maximum": 100, "description": "Percentage of validation points within tolerance for the full-resolution DEM." },
+        "low_resolution_rmse": { "type": "number", "description": "Root Mean Square Error of vertical deviation for the low-resolution DEM (US Survey Feet)." },
+        "low_resolution_valid_pct": { "type": "number", "minimum": 0, "maximum": 100, "description": "Percentage of validation points within tolerance for the low-resolution DEM." },
+        "validation_status": {
+          "type": "string",
+          "enum": ["not-started", "in-progress", "completed", "failed"],
+          "description": "DEM validation status."
+        },
+        "sci:citation": { "type": "string", "description": "Preferred citation for the terrain datasets (scientific extension)." },
+        "sci:doi": { "type": "string" },
+        "sci:publications": {
+          "type": "array",
+          "items": { "type": "object", "required": ["citation"], "properties": { "citation": { "type": "string" } } }
+        },
+        "FFRD:project_title": { "type": "string" },
+        "FFRD:project_start": { "type": "string" },
+        "FFRD:project_end": { "type": "string" },
+        "FFRD:project_status": { "type": "string", "enum": ["not-started", "started", "complete"] }
+      }
+    },
+
+    "assets": {
+      "type": "object",
+      "required": [
+        "dem_full_res",
+        "dem_low_res",
+        "provenance_table",
+        "provenance_layer",
+        "study_boundary",
+        "validation_points",
+        "full_resolution_variance_table"
+      ],
+      "additionalProperties": true,
+      "description": "Asset dictionary. Required assets cover the two production DEMs, provenance documentation, study boundary, and validation outputs.",
+      "properties": {
+
+        "dem_full_res": {
+          "$ref": "#/$defs/production_dem_asset",
+          "description": "Full-resolution production DEM COG in EPSG:5070. Variable GSD preserves source dataset resolution (typically 0.5–3.0 m)."
+        },
+
+        "dem_full_res_vrt": {
+          "$ref": "#/$defs/vrt_asset",
+          "description": "GDAL VRT for seamless mosaic access to the full-resolution production DEM tiles."
+        },
+
+        "dem_full_res_thumbnail": {
+          "$ref": "#/$defs/image_asset",
+          "description": "Hillshade thumbnail of the full-resolution production DEM."
+        },
+
+        "dem_low_res": {
+          "$ref": "#/$defs/production_dem_asset",
+          "description": "Low-resolution production DEM COG in EPSG:5070 at uniform GSD (typically 10 m) for regional overviews and hydrologic modeling."
+        },
+
+        "dem_low_res_vrt": {
+          "$ref": "#/$defs/vrt_asset",
+          "description": "GDAL VRT for seamless access to the low-resolution production DEM tiles."
+        },
+
+        "dem_low_res_thumbnail": {
+          "$ref": "#/$defs/image_asset",
+          "description": "Hillshade thumbnail of the low-resolution production DEM."
+        },
+
+        "provenance_table": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles", "table:columns"],
+          "additionalProperties": true,
+          "description": "JSON table recording the lineage of every source DEM dataset. Documents managing authority, survey/release dates, horizontal and vertical projections, spatial resolution, geoid values, paywall status, VRT links, and mosaic prioritization.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string", "const": "application/json" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "provenance" }
+            },
+            "source_count": { "type": "integer", "minimum": 1 },
+            "table:row_count": { "type": "integer", "minimum": 1 },
+            "table:columns": {
+              "type": "array",
+              "minItems": 10,
+              "items": {
+                "type": "object",
+                "required": ["name", "type"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "type": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+
+        "provenance_layer": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles", "proj:epsg"],
+          "additionalProperties": true,
+          "description": "GeoJSON polygon layer showing the spatial coverage boundary of each source DEM dataset, linked to the provenance table via raster_priority_id.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string", "const": "application/geo+json" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "provenance" }
+            },
+            "proj:epsg": { "type": "integer" },
+            "table:row_count": { "type": "integer" },
+            "table:columns": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["name", "type"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "type": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+
+        "study_boundary": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles", "proj:epsg"],
+          "additionalProperties": true,
+          "description": "GeoJSON polygon defining the HU4 study area boundary used to clip and query source DEM datasets during production.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string", "const": "application/geo+json" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "extent" }
+            },
+            "proj:epsg": { "type": "integer" },
+            "hu4": { "type": "string", "pattern": "^[0-9]{4}$" },
+            "hu_name": { "type": "string" }
+          }
+        },
+
+        "dem_extraction_boundary": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles"],
+          "additionalProperties": true,
+          "description": "GeoJSON polygon defining the geographic extent used for DEM data extraction operations (may differ slightly from study_boundary based on data availability margins).",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string", "const": "application/geo+json" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "boundary" }
+            },
+            "proj:epsg": { "type": "integer" }
+          }
+        },
+
+        "validation_points": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles", "proj:epsg", "table:columns"],
+          "additionalProperties": true,
+          "description": "GeoJSON point layer with elevation variance measurements at key hydraulic structures (dam/levee/culvert/bridge crowns and toes) for both full- and low-resolution DEMs.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string", "const": "application/geo+json" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "validation" }
+            },
+            "proj:epsg": { "type": "integer" },
+            "validation_point_count": { "type": "integer", "minimum": 1 },
+            "accuracy_tolerance": { "type": "number" },
+            "full_resolution_rmse": { "type": "number" },
+            "full_resolution_valid_pct": { "type": "number" },
+            "low_resolution_rmse": { "type": "number" },
+            "low_resolution_valid_pct": { "type": "number" },
+            "table:row_count": { "type": "integer" },
+            "table:columns": {
+              "type": "array",
+              "minItems": 8,
+              "items": {
+                "type": "object",
+                "required": ["name", "type"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "type": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+
+        "full_resolution_variance_table": {
+          "$ref": "#/$defs/variance_table_asset",
+          "description": "Tabular summary of vertical variance statistics grouped by hydraulic structure classifier for the full-resolution DEM."
+        },
+
+        "low_resolution_variance_table": {
+          "$ref": "#/$defs/variance_table_asset",
+          "description": "Tabular summary of vertical variance statistics grouped by hydraulic structure classifier for the low-resolution DEM."
+        },
+
+        "mapping_full_res_raster": { "$ref": "#/$defs/mapping_dem_asset" },
+        "mapping_full_res_vrt": { "$ref": "#/$defs/vrt_asset" },
+        "mapping_full_res_tile_index": { "$ref": "#/$defs/tile_index_asset" },
+        "mapping_full_res_thumbnail": { "$ref": "#/$defs/image_asset" },
+        "mapping_low_res_raster": { "$ref": "#/$defs/mapping_dem_asset" },
+        "mapping_low_res_vrt": { "$ref": "#/$defs/vrt_asset" },
+        "mapping_low_res_tile_index": { "$ref": "#/$defs/tile_index_asset" },
+        "mapping_low_res_thumbnail": { "$ref": "#/$defs/image_asset" },
+
+        "processing_document": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles"],
+          "additionalProperties": true,
+          "description": "Technical report documenting DEM processing methodology, QC procedures, source integration, mosaic prioritization, and validation findings.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "documentation" }
+            },
+            "sci:citation": { "type": "string" }
+          }
+        },
+
+        "modeling_guidance": {
+          "type": "object",
+          "required": ["href", "type", "title", "roles"],
+          "additionalProperties": true,
+          "description": "FFRD Job Aid specifying terrain processing standards and hydraulic/hydrologic modeling integration requirements.",
+          "properties": {
+            "href": { "type": "string" },
+            "type": { "type": "string" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "roles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "documentation" }
+            },
+            "version": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "links": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/link" },
+      "allOf": [
+        {
+          "contains": { "properties": { "rel": { "const": "root" } }, "required": ["rel"] },
+          "description": "Must have a root link pointing to the FFRD Terrain Catalog."
+        },
+        {
+          "contains": { "properties": { "rel": { "const": "parent" } }, "required": ["rel"] },
+          "description": "Must have a parent link pointing to the FFRD Terrain Catalog."
+        },
+        {
+          "contains": { "properties": { "rel": { "const": "self" } }, "required": ["rel"] },
+          "description": "Must have a self link."
+        },
+        {
+          "contains": { "properties": { "rel": { "const": "derived_from" } }, "required": ["rel"] },
+          "description": "Must have at least one derived_from link documenting source DEM data providers."
+        }
+      ],
+      "description": "Navigation links. Must include root (catalog), parent (catalog), self, and at least one derived_from (source dataset). May include related (HEC-RAS, HEC-HMS model items)."
+    }
+  },
+
+  "$defs": {
+
+    "production_dem_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles", "proj:epsg", "raster:bands"],
+      "additionalProperties": true,
+      "description": "Cloud-Optimized GeoTIFF production DEM in EPSG:5070 (NAD83 Conus Albers), NAVD88 vertical datum.",
+      "properties": {
+        "href": { "type": "string" },
+        "type": { "type": "string", "const": "image/tiff; application=geotiff; profile=cloud-optimized" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "data" }
+        },
+        "proj:epsg": { "type": "integer", "const": 5070 },
+        "gsd": {
+          "description": "Ground sample distance in meters. May be a scalar (uniform) or 2-element array [min, max] for variable-resolution DEMs.",
+          "oneOf": [
+            { "type": "number", "minimum": 0 },
+            { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          ]
+        },
+        "vertical_datum": { "type": "string" },
+        "vertical_units": { "type": "string" },
+        "processing_status": { "type": "string" },
+        "source_count": { "type": "integer" },
+        "raster:bands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "data_type"],
+            "properties": {
+              "name": { "type": "string" },
+              "data_type": { "type": "string" },
+              "unit": { "type": "string" },
+              "nodata": { "type": ["number", "null", "string"] },
+              "sampling": { "type": "string" },
+              "statistics": {
+                "type": "object",
+                "properties": {
+                  "minimum": { "type": "number" },
+                  "maximum": { "type": "number" },
+                  "mean": { "type": "number" },
+                  "stddev": { "type": "number" },
+                  "valid_percent": { "type": "number", "minimum": 0, "maximum": 100 }
+                }
+              }
+            }
+          }
+        },
+        "file:size": { "type": "integer", "minimum": 0 },
+        "file:checksum": { "type": "string" },
+        "storage:platform": { "type": "string" },
+        "storage:region": { "type": "string" },
+        "storage:tier": { "type": "string" },
+        "storage:requester_pays": { "type": "boolean" }
+      }
+    },
+
+    "mapping_dem_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles", "proj:epsg", "raster:bands"],
+      "additionalProperties": true,
+      "description": "Cloud-Optimized GeoTIFF mapping DEM in EPSG:3857 (Web Mercator) for tile-based web visualization.",
+      "properties": {
+        "href": { "type": "string" },
+        "type": { "type": "string", "const": "image/tiff; application=geotiff; profile=cloud-optimized" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "data" }
+        },
+        "proj:epsg": { "type": "integer", "const": 3857 },
+        "gsd": {
+          "oneOf": [
+            { "type": "number", "minimum": 0 },
+            { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          ]
+        },
+        "tiling_scheme": { "type": "string" },
+        "tiling_convention": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "min_zoom": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "max_zoom": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "tile_count": { "type": "integer", "minimum": 0 },
+        "tile_size_pixels": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+        "coverage_area_km2": { "type": "number" },
+        "raster:bands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "data_type"],
+            "properties": {
+              "name": { "type": "string" },
+              "data_type": { "type": "string" },
+              "unit": { "type": "string" },
+              "nodata": { "type": ["number", "null", "string"] },
+              "sampling": { "type": "string" },
+              "statistics": {
+                "type": "object",
+                "properties": {
+                  "minimum": { "type": "number" },
+                  "maximum": { "type": "number" },
+                  "mean": { "type": "number" },
+                  "stddev": { "type": "number" },
+                  "valid_percent": { "type": "number", "minimum": 0, "maximum": 100 }
+                }
+              }
+            }
+          }
+        },
+        "file:size": { "type": "integer", "minimum": 0 },
+        "storage:platform": { "type": "string" },
+        "storage:region": { "type": "string" },
+        "storage:tier": { "type": "string" },
+        "storage:requester_pays": { "type": "boolean" }
+      }
+    },
+
+    "vrt_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles"],
+      "additionalProperties": true,
+      "description": "GDAL Virtual Raster Table (.vrt) aggregating tiled DEM source files into a seamless mosaic.",
+      "properties": {
+        "href": { "type": "string" },
+        "type": { "type": "string", "const": "application/xml" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "overview" }
+        },
+        "file:size": { "type": "integer" },
+        "storage:platform": { "type": "string" },
+        "storage:region": { "type": "string" },
+        "storage:tier": { "type": "string" },
+        "storage:requester_pays": { "type": "boolean" }
+      }
+    },
+
+    "image_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles"],
+      "additionalProperties": true,
+      "description": "Rendered thumbnail or hillshade visualization image.",
+      "properties": {
+        "href": { "type": "string" },
+        "type": { "type": "string", "enum": ["image/png", "image/jpeg", "image/webp"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "thumbnail" }
+        },
+        "file:size": { "type": "integer" },
+        "storage:platform": { "type": "string" },
+        "storage:region": { "type": "string" },
+        "storage:tier": { "type": "string" },
+        "storage:requester_pays": { "type": "boolean" }
+      }
+    },
+
+    "tile_index_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles", "proj:epsg"],
+      "additionalProperties": true,
+      "description": "GeoJSON spatial index of all WebMercatorQuad DEM tiles in a mapping tileset.",
+      "properties": {
+        "href": { "type": "string" },
+        "type": { "type": "string", "const": "application/geo+json" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "index" }
+        },
+        "proj:epsg": { "type": "integer" },
+        "tiling_scheme": { "type": "string" },
+        "min_zoom": { "type": "integer" },
+        "max_zoom": { "type": "integer" },
+        "tile_count": { "type": "integer" },
+        "table:row_count": { "type": "integer" },
+        "table:columns": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "file:size": { "type": "integer" },
+        "storage:platform": { "type": "string" },
+        "storage:region": { "type": "string" },
+        "storage:tier": { "type": "string" },
+        "storage:requester_pays": { "type": "boolean" }
+      }
+    },
+
+    "variance_table_asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles", "table:columns"],
+      "additionalProperties": true,
+      "description": "Tabular summary of DEM vertical variance statistics by hydraulic structure classifier (RMSE, mean error, standard deviation, validity counts, percentages).",
+      "properties": {
+        "href": { "type": "string" },
+        "type": { "type": "string", "enum": ["text/csv", "application/json"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "validation" }
+        },
+        "table:row_count": { "type": "integer" },
+        "table:columns": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "file:size": { "type": "integer" },
+        "storage:platform": { "type": "string" },
+        "storage:region": { "type": "string" },
+        "storage:tier": { "type": "string" },
+        "storage:requester_pays": { "type": "boolean" }
+      }
+    }
+  }
+}

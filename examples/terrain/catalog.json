@@ -1,0 +1,88 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Catalog",
+  "id": "ffrd-terrain-catalog",
+  "title": "FFRD Terrain Catalog",
+  "description": "Catalog of Digital Elevation Model (DEM) and terrain-related datasets for the Future of Flood Risk Detection (FFRD) digital asset catalog. Each item represents a complete terrain dataset assembly for one FFRD project and HU4 watershed, incorporating production DEMs for hydraulic and hydrologic modeling (full and low resolution in EPSG:5070), web-optimized mapping DEMs (EPSG:3857), comprehensive provenance documentation for all source datasets, hydraulic structure validation results, and processing documentation — all as assets of a single flat STAC Feature item.",
+  "keywords": [
+    "DEM",
+    "Digital Elevation Model",
+    "Terrain",
+    "Elevation",
+    "Topography",
+    "FFRD",
+    "Flood Risk",
+    "Hydraulic Modeling",
+    "Hydrologic Modeling"
+  ],
+  "license": "proprietary",
+  "providers": [
+    {
+      "name": "Future of Flood Risk Detection (FFRD)",
+      "roles": [
+        "licensor",
+        "producer",
+        "processor"
+      ],
+      "url": "https://example.com/ffrd"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2010-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "version": "1.0.0",
+  "sci:citation": "Future of Flood Risk Detection (FFRD) (2026). FFRD Terrain Catalog: Digital Elevation Models for Hydraulic and Hydrologic Modeling. Version 1.0.0.",
+  "sci:publications": [
+    {
+      "citation": "FFRD GIS Team (2025). FFRD Job Aid: Terrain Data Processing and Quality Standards. Future of Flood Risk Detection."
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "conformsTo": [
+    "https://api.stacspec.org/v1.0.0/core"
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "FFRD Terrain Data"
+    },
+    {
+      "rel": "self",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "FFRD Terrain Data"
+    },
+    {
+      "rel": "child",
+      "href": "./terrain-trinity-1201/item.json",
+      "type": "application/geo+json",
+      "title": "Terrain Datasets - San Jacinto (HU4: 1201)"
+    }
+  ],
+  "FFRD:project_title": "trinity",
+  "FFRD:project_start": "2023",
+  "FFRD:project_end": "2025",
+  "FFRD:project_status": "started"
+}

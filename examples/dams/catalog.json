@@ -1,0 +1,111 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Catalog",
+  "id": "ffrd-dams-v2",
+  "title": "FFRD Dams Catalog",
+  "description": "Experimental catalog architecture where each dam is modeled as its own STAC Collection, with separate items for dam infrastructure, associated gages, bathymetric surveys, and related datasets. This structure enables better spatial representation, independent temporal extents per gage, seamless integration with USGS Water Data APIs, and flexible querying of dam-gage relationships.",
+  "keywords": [
+    "Dam",
+    "Reservoir",
+    "USGS Gages",
+    "Flood Control",
+    "Hydraulic Structures",
+    "FFRD",
+    "Flood Risk",
+    "Hydrologic Modeling",
+    "Rating Curves",
+    "Bathymetry",
+    "Time Series",
+    "NID"
+  ],
+  "license": "proprietary",
+  "providers": [
+    {
+      "name": "Future of Flood Risk Detection (FFRD)",
+      "roles": [
+        "licensor",
+        "producer",
+        "processor"
+      ],
+      "url": "https://example.com/ffrd"
+    },
+    {
+      "name": "U.S. Geological Survey",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.usgs.gov/mission-areas/water-resources"
+    },
+    {
+      "name": "U.S. Army Corps of Engineers",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.usace.army.mil/"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1800-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "version": "1.0.0",
+  "sci:citation": "Future of Flood Risk Detection (FFRD) (2026). FFRD Dams Catalog: National Inventory of Dams and USGS Gage Integration for Flood Risk Analysis. Version 1.0.0.",
+  "sci:publications": [
+    {
+      "citation": "FFRD Technical Team (2025). FFRD Job Aid: Dam and Reservoir Modeling Standards. Future of Flood Risk Detection."
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "conformsTo": [
+    "https://api.stacspec.org/v1.0.0/core"
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "FFRD Dams Catalog"
+    },
+    {
+      "rel": "self",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "FFRD Dams Catalog"
+    },
+    {
+      "rel": "child",
+      "href": "./dam-nid-tx08008/item.json",
+      "type": "application/geo+json",
+      "title": "Trinity Dam (Ray Roberts Lake)"
+    },
+    {
+      "rel": "child",
+      "href": "./dam-nid-tx00008/item.json",
+      "type": "application/geo+json",
+      "title": "Lewisville Dam (Lewisville Lake)"
+    }
+  ],
+  "FFRD:project_title": "trinity",
+  "FFRD:project_start": "2023",
+  "FFRD:project_end": "2025",
+  "FFRD:project_status": "started"
+}

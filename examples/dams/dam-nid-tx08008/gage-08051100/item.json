@@ -1,0 +1,208 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Feature",
+  "id": "usgs-08051100",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -97.0478,
+      33.3582
+    ]
+  },
+  "bbox": [
+    -97.0478,
+    33.3582,
+    -97.0478,
+    33.3582
+  ],
+  "properties": {
+    "title": "USGS Gage 08051100 - Ray Roberts Lake near Pilot Point, TX",
+    "description": "USGS monitoring location for Ray Roberts Lake reservoir elevation and related parameters. This gage provides continuous water level measurements and is maintained by USGS in cooperation with USACE Fort Worth District.",
+    "datetime": null,
+    "start_datetime": "1987-10-01T00:00:00Z",
+    "end_datetime": null,
+    "created": "2026-02-06T00:00:00Z",
+    "updated": "2026-02-06T00:00:00Z",
+    "version": "1.0.0",
+    "item_type": "usgs-gage",
+    "proj:epsg": 4326,
+    "usgs_gage:id": "08051100",
+    "usgs_gage:station_name": "Ray Roberts Lk nr Pilot Point, TX",
+    "usgs_gage:site_type": "Lake, Reservoir, Impoundment",
+    "usgs_gage:agency_code": "USGS",
+    "usgs_gage:huc_cd": "12030105",
+    "usgs_gage:drainage_area_sqmi": 692,
+    "usgs_gage:contributing_drainage_area_sqmi": 692,
+    "usgs_gage:state_code": "48",
+    "usgs_gage:county_code": "121",
+    "usgs_gage:altitude_ft": 542.0,
+    "usgs_gage:altitude_datum": "NAVD88",
+    "usgs_gage:coordinate_datum": "NAD83",
+    "usgs_gage:coordinate_accuracy": "1 second",
+    "usgs_gage:data_reliability": "Good",
+    "nid:associated_dam": "TX08008",
+    "nid:dam_name": "Ray Roberts Dam",
+    "parameter_codes": [
+      "00054",
+      "00062",
+      "00065"
+    ],
+    "parameter_names": [
+      "Reservoir storage",
+      "Elevation, reservoir water surface",
+      "Gage height"
+    ],
+    "available_data_types": [
+      "continuous",
+      "daily",
+      "field-measurements",
+      "time-series-metadata"
+    ],
+    "FFRD:project_title": "trinity",
+    "FFRD:project_start": "2023",
+    "FFRD:project_end": "2025",
+    "FFRD:project_status": "started"
+  },
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json"
+  ],
+  "assets": {
+    "usgs_monitoring_location": {
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-08051100",
+      "type": "application/geo+json",
+      "title": "USGS Monitoring Location Metadata",
+      "description": "Complete gage metadata from USGS Water Data API including location, operational history, and available parameters",
+      "roles": [
+        "metadata",
+        "general-info"
+      ],
+      "usgs_gage:id": "08051100"
+    },
+    "usgs_time_series_metadata": {
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?filter=monitoringLocationNumber='08051100'",
+      "type": "application/geo+json",
+      "title": "USGS Time Series Metadata",
+      "description": "Metadata for all available time series including parameters, statistics, and operational thresholds",
+      "roles": [
+        "metadata"
+      ],
+      "usgs_gage:id": "08051100"
+    },
+    "usgs_continuous_data": {
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?filter=monitoringLocationNumber='08051100'",
+      "type": "application/geo+json",
+      "title": "USGS Continuous Data (Current)",
+      "description": "Most recent continuous (instantaneous) measurements at 15-minute intervals. Use time parameter to filter specific date ranges.",
+      "roles": [
+        "data",
+        "timeseries"
+      ],
+      "usgs_gage:id": "08051100",
+      "usgs_gage:data_type": "continuous"
+    },
+    "usgs_daily_data": {
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?filter=monitoringLocationNumber='08051100'",
+      "type": "application/geo+json",
+      "title": "USGS Daily Summary Data",
+      "description": "Daily statistical summaries (mean, min, max) derived from continuous data",
+      "roles": [
+        "data",
+        "timeseries"
+      ],
+      "usgs_gage:id": "08051100",
+      "usgs_gage:data_type": "daily"
+    },
+    "usgs_field_measurements": {
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?filter=monitoringLocationNumber='08051100'",
+      "type": "application/geo+json",
+      "title": "USGS Field Measurements",
+      "description": "Manual field measurements collected during site visits for calibration and quality assurance",
+      "roles": [
+        "data",
+        "field-observations"
+      ],
+      "usgs_gage:id": "08051100",
+      "usgs_gage:data_type": "field-measurements"
+    },
+    "operational_records_dss": {
+      "href": "./data/08051100.dss",
+      "type": "application/octet-stream",
+      "title": "HEC-DSS Operational Records",
+      "description": "HEC-DSS file containing historical time series including reservoir stages and flows (1987-2025)",
+      "roles": [
+        "data",
+        "timeseries",
+        "operational-records",
+        "DSS"
+      ],
+      "file:size": 2097152,
+      "usgs_gage:id": "08051100",
+      "format_standard": "HEC-DSS",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "nwis_site_page": {
+      "href": "https://waterdata.usgs.gov/monitoring-location/08051100/",
+      "type": "text/html",
+      "title": "NWIS Site Page",
+      "description": "USGS National Water Information System web interface for this monitoring location",
+      "roles": [
+        "metadata",
+        "overview"
+      ],
+      "usgs_gage:id": "08051100"
+    },
+    "nwis_inventory": {
+      "href": "https://waterdata.usgs.gov/nwis/inventory/?site_no=08051100",
+      "type": "text/html",
+      "title": "NWIS Data Inventory",
+      "description": "Summary of all available data types and date ranges for this gage",
+      "roles": [
+        "metadata"
+      ],
+      "usgs_gage:id": "08051100"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "FFRD Dams Catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../item.json",
+      "type": "application/geo+json",
+      "title": "Trinity Dam (Ray Roberts Lake)"
+    },
+    {
+      "rel": "self",
+      "href": "./item.json",
+      "type": "application/geo+json",
+      "title": "USGS Gage 08051100 Item"
+    },
+    {
+      "rel": "related",
+      "href": "../item.json",
+      "type": "application/geo+json",
+      "title": "Trinity Dam Infrastructure"
+    },
+    {
+      "rel": "related",
+      "href": "../gage-08051135/item.json",
+      "type": "application/geo+json",
+      "title": "USGS Gage 08051135"
+    },
+    {
+      "rel": "via",
+      "href": "https://waterdata.usgs.gov/monitoring-location/08051100/",
+      "type": "text/html",
+      "title": "USGS Monitoring Location 08051100"
+    }
+  ]
+}

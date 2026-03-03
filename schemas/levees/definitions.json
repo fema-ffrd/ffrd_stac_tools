@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/levees/definitions.json",
+  "title": "FFRD Levees Schema — Shared Definitions",
+  "description": "Reusable $defs referenced by catalog-schema.json and item-schema.json in the FFRD Levees domain.",
+  "$defs": {
+    "provider": {
+      "type": "object",
+      "required": ["name", "roles"],
+      "properties": {
+        "name": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["licensor", "producer", "processor", "host"]
+          },
+          "minItems": 1
+        },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "extent": {
+      "type": "object",
+      "required": ["spatial", "temporal"],
+      "properties": {
+        "spatial": {
+          "type": "object",
+          "required": ["bbox"],
+          "properties": {
+            "bbox": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 4,
+                "maxItems": 6
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "temporal": {
+          "type": "object",
+          "required": ["interval"],
+          "properties": {
+            "interval": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": { "type": ["string", "null"] },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["rel", "href"],
+      "properties": {
+        "rel":   { "type": "string" },
+        "href":  { "type": "string" },
+        "type":  { "type": "string" },
+        "title": { "type": "string" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["href", "type", "title", "roles"],
+      "properties": {
+        "href":        { "type": "string" },
+        "type":        { "type": "string" },
+        "title":       { "type": "string" },
+        "description": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
