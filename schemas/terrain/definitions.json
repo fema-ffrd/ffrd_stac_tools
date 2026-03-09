@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/terrain/definitions.json",
+  "title": "FFRD Terrain STAC Common Definitions",
+  "description": "Shared JSON Schema definitions for FFRD Terrain STAC objects",
+  "$defs": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version"
+    },
+    "provider": {
+      "type": "object",
+      "required": ["name", "roles"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the provider organization"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["licensor", "producer", "processor", "host"]
+          },
+          "minItems": 1,
+          "description": "Roles of the provider"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the provider"
+        }
+      }
+    },
+    "extent": {
+      "type": "object",
+      "required": ["spatial", "temporal"],
+      "properties": {
+        "spatial": {
+          "type": "object",
+          "required": ["bbox"],
+          "properties": {
+            "bbox": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 6
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "temporal": {
+          "type": "object",
+          "required": ["interval"],
+          "properties": {
+            "interval": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": ["string", "null"]
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["rel", "href"],
+      "properties": {
+        "rel": {
+          "type": "string",
+          "description": "Relationship type"
+        },
+        "href": {
+          "type": "string",
+          "description": "URL or relative path to the linked resource"
+        },
+        "type": {
+          "type": "string",
+          "description": "Media type of the linked resource"
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable title of the link"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["href"],
+      "properties": {
+        "href": {
+          "type": "string",
+          "description": "URL or relative path to the asset"
+        },
+        "type": {
+          "type": "string",
+          "description": "Media type of the asset"
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable title of the asset"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the asset"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Semantic roles of the asset"
+        }
+      }
+    },
+    "geometry": {
+      "oneOf": [
+        { "$ref": "#/$defs/polygon" },
+        { "type": "null" }
+      ]
+    },
+    "polygon": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "Polygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 3
+            },
+            "minItems": 4
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 6,
+      "description": "Bounding box [west, south, east, north] or [west, south, min_elev, east, north, max_elev]"
+    },
+    "datetime_property": {
+      "type": ["string", "null"],
+      "description": "ISO 8601 datetime or null if using start/end datetime"
+    },
+    "hu4_code": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$",
+      "description": "4-digit Hydrologic Unit Code"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version string (e.g., 1.0.0)"
+    },
+    "processing_status": {
+      "type": "string",
+      "enum": ["not-started", "in-progress", "completed", "failed"],
+      "description": "Processing status of the item"
+    },
+    "projection_properties": {
+      "type": "object",
+      "properties": {
+        "proj:epsg": {
+          "type": "integer",
+          "description": "EPSG code of the coordinate reference system"
+        },
+        "proj:wkt2": {
+          "type": "string",
+          "description": "WKT2 representation of the CRS"
+        },
+        "proj:bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 6,
+          "description": "Bounding box in projected coordinates"
+        },
+        "proj:shape": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Shape of the raster [rows, cols]"
+        },
+        "proj:transform": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 6,
+          "maxItems": 9,
+          "description": "Affine transformation matrix"
+        }
+      }
+    },
+    "raster_band": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the raster band"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the band"
+        },
+        "nodata": {
+          "type": ["number", "null"],
+          "description": "NoData value for the band"
+        },
+        "data_type": {
+          "type": "string",
+          "enum": ["uint8", "uint16", "int16", "uint32", "int32", "float32", "float64"],
+          "description": "Data type of the band"
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of measurement for band values"
+        },
+        "statistics": {
+          "type": "object",
+          "properties": {
+            "minimum": { "type": ["number", "null"] },
+            "maximum": { "type": ["number", "null"] },
+            "mean": { "type": ["number", "null"] },
+            "stddev": { "type": ["number", "null"] },
+            "valid_percent": { "type": ["number", "null"] }
+          }
+        }
+      }
+    },
+    "table_column": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Column name"
+        },
+        "type": {
+          "type": "string",
+          "description": "Data type of the column"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the column"
+        }
+      }
+    }
+  }
+}

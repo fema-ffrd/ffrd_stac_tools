@@ -1,0 +1,30 @@
+{
+  "title": "FFRD Job Aid: Dam and Reservoir Modeling Standards",
+  "description": "Comprehensive guidance for modeling dam and reservoir systems including geometric representation, hydraulic parameters, bathymetric data integration, and NID/USGS data standards for flood risk detection applications.",
+  "document_type": "technical_guidance",
+  "version": "1.0.0",
+  "publication_date": "2025-07-10",
+  "authors": [
+    "Future of Flood Risk Detection (FFRD) Technical Team"
+  ],
+  "topics": [
+    "Dam Modeling",
+    "Reservoir Operations",
+    "Bathymetric Integration",
+    "Rating Curve Development",
+    "NID Data Standards",
+    "USGS Gage Integration",
+    "STAC Metadata Standards"
+  ],
+  "abstract": "This job aid provides standardized procedures for capturing, processing, and modeling dam and reservoir system data for use in flood risk detection applications. It covers geometric data requirements, hydraulic parameter specification, bathymetric survey integration, rating curve development, NID/USGS API integration, metadata standards, and quality control procedures to ensure consistency across FFRD dam catalogs.",
+  "sections": [
+    "Dam System Identification",
+    "Geometric and Structural Data Requirements",
+    "Bathymetric Survey Integration",
+    "Rating Curve Development",
+    "NID and USGS Integration Guidelines",
+    "Reservoir Operations Modeling",
+    "STAC Metadata Standards",
+    "Quality Control Procedures"
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "type": "object",
+  "required": [
+    "stac_version",
+    "stac_extensions",
+    "type",
+    "id",
+    "geometry",
+    "bbox",
+    "properties",
+    "assets",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "type": {
+      "type": "string",
+      "const": "Feature"
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+          }
+        },
+        {
+          "contains": {
+            "const": "https://stac-extensions.github.io/projection/v1.2.0/schema.json"
+          }
+        }
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "const": "Point"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "bbox": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "number"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rel",
+          "href"
+        ],
+        "properties": {
+          "rel": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "contains": {
+        "required": [
+          "rel"
+        ],
+        "properties": {
+          "rel": {
+            "const": "root"
+          }
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "required": [
+        "datetime",
+        "version",
+        "usgs_gage:monitoring_id",
+        "usgs_gage:station_name",
+        "usgs_gage:state_code",
+        "usgs_gage:state_name",
+        "gage:source",
+        "gage:huc4",
+        "FFRD:project_title",
+        "FFRD:project_start",
+        "FFRD:project_end",
+        "FFRD:project_status"
+      ],
+      "properties": {
+        "datetime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start_datetime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end_datetime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "proj:code": {
+          "type": "string"
+        },
+        "daily_values": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "begin_date": {
+              "type": "string"
+            },
+            "end_date": {
+              "type": "string"
+            }
+          }
+        },
+        "site_retrieved": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:monitoring_id": {
+          "type": "string"
+        },
+        "usgs_gage:station_name": {
+          "type": "string"
+        },
+        "usgs_gage:state_code": {
+          "type": "string"
+        },
+        "usgs_gage:state_name": {
+          "type": "string"
+        },
+        "usgs_gage:county_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:county_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:site_type_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:site_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:huc12": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:district_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:altitude_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "usgs_gage:altitude_accuracy_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "usgs_gage:altitude_method_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:altitude_method_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:vertical_datum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:vertical_datum_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:horizontal_datum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:horizontal_datum_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:coordinate_accuracy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:time_zone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usgs_gage:uses_daylight_savings": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "usgs_gage:drain_area_sqmi": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gage:source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gage:huc4": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gage:huc10": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gage:is_daily_streamflow": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "gage:is_daily_stage": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "gage:is_instantaneous_streamflow": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "gage:reporting_interval": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gage:instantaneous_flow_start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gage:instantaneous_flow_end": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gage:flooding_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibration:used": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "calibration:notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibration:category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "FFRD:project_title": {
+          "type": "string",
+          "description": "FFRD watershed project name"
+        },
+        "FFRD:project_start": {
+          "type": "string",
+          "description": "Project start year"
+        },
+        "FFRD:project_end": {
+          "type": "string",
+          "description": "Project end year"
+        },
+        "FFRD:project_status": {
+          "type": "string",
+          "enum": [
+            "not-started",
+            "started",
+            "complete"
+          ],
+          "description": "Current FFRD project status"
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "flow_stats",
+        "annual_maxima_series",
+        "rating_curve"
+      ],
+      "properties": {
+        "flow_stats": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "annual_maxima_series": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rating_curve": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "flow_statistics_plot": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "ams_plot": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "ams_seasons_plot": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "ams_LPIII_plot": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rating_curve_plot": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "field_measurements_flow": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "field_measurements_stage": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FFRD USGS Gage STAC Item Schema",
+  "description": "JSON Schema for FFRD USGS streamflow gage STAC Feature items. Items are children of the gages collection. Station IDs follow the USGS National Water Information System site numbering convention."
+}

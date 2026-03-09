@@ -1,0 +1,783 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/dams/item-schema.json",
+  "title": "FFRD Dam STAC Item Schema",
+  "description": "JSON Schema for FFRD Dam STAC Feature items sourced from the USACE National Inventory of Dams (NID). Items are direct children of the dams catalog (no intermediate collection). Each dam item consolidates NID metadata, structural data, bathymetry, rating curves, operational records, and associated USGS gage relationships.",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "stac_extensions",
+    "type",
+    "id",
+    "geometry",
+    "bbox",
+    "properties",
+    "assets",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "type": {
+      "type": "string",
+      "const": "Feature"
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+          }
+        },
+        {
+          "contains": {
+            "const": "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+          }
+        }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^dam-nid-"
+    },
+    "geometry": {
+      "description": "GeoJSON geometry for the dam/reservoir. May be a Point (dam centroid), Polygon (reservoir footprint), or null.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "coordinates"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["Point", "Polygon", "MultiPolygon"]
+            },
+            "coordinates": { "type": "array" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "bbox": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "number"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/link" },
+      "allOf": [
+        {
+          "contains": { "properties": { "rel": { "const": "root" } }, "required": ["rel"] }
+        },
+        {
+          "contains": { "properties": { "rel": { "const": "self" } }, "required": ["rel"] }
+        },
+        {
+          "contains": { "properties": { "rel": { "const": "parent" } }, "required": ["rel"] }
+        }
+      ],
+      "description": "Navigation links. Must include root (catalog), parent (catalog), and self."
+    },
+    "properties": {
+      "type": "object",
+      "required": [
+        "title",
+        "datetime",
+        "created",
+        "updated",
+        "version",
+        "nid:federal_id",
+        "nid:dam_name",
+        "nid:owner",
+        "nid:primary_purpose",
+        "nid:operational_status",
+        "nid:state",
+        "FFRD:project_title",
+        "FFRD:project_start",
+        "FFRD:project_end",
+        "FFRD:project_status"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "datetime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start_datetime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end_datetime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "string"
+        },
+        "proj:epsg": {
+          "type": "integer"
+        },
+        "nid:federal_id": {
+          "type": "string"
+        },
+        "nid:old_federal_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:state_fed_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:dam_name": {
+          "type": "string"
+        },
+        "nid:other_names": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:former_names": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:owner": {
+          "type": "string"
+        },
+        "nid:owner_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:primary_purpose": {
+          "type": "string"
+        },
+        "nid:all_purposes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nid:operational_status": {
+          "type": "string"
+        },
+        "nid:year_completed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nid:dam_height_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:hydraulic_height_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:structural_height_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:nid_height_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:dam_length_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:dam_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:core_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:foundation_type": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "nid:spillway_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:spillway_width_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:max_discharge_cfs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:drainage_area_sqmi": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:max_storage_acre_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:normal_storage_acre_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:nid_storage_acre_ft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:surface_area_acres": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:volume_cubic_yards": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nid:inspection_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:inspection_frequency_years": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nid:eap_last_revised": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:emergency_contacts_updated": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:river": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:county": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:state": {
+          "type": "string"
+        },
+        "nid:congressional_district": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:fema_region": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nid:usace_district": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "FFRD:project_title": {
+          "type": "string",
+          "description": "FFRD watershed project name"
+        },
+        "FFRD:project_start": {
+          "type": "string",
+          "description": "Project start year"
+        },
+        "FFRD:project_end": {
+          "type": "string",
+          "description": "Project end year"
+        },
+        "FFRD:project_status": {
+          "type": "string",
+          "enum": [
+            "not-started",
+            "started",
+            "complete"
+          ],
+          "description": "Current FFRD project status"
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "nid_inventory"
+      ],
+      "properties": {
+        "nid_inventory": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Complete NID dam metadata"
+        },
+        "nid_outlet_gates": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Outlet gates details"
+        },
+        "nid_modifications": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Dam modification history"
+        },
+        "nid_associated_structures": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Associated structures info"
+        },
+        "nid_data_source": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Data source provenance"
+        },
+        "nid_risk_inventory": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "External risk assessment"
+        },
+        "usace_water_data": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "USACE real-time water management data"
+        },
+        "structural_data": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Physical and hydraulic characteristics (Parquet)"
+        },
+        "rating_curves": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Elevation-storage-discharge relationships (Parquet)"
+        },
+        "risk_assessment_summary": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Risk assessment summary"
+        },
+        "operational_records_dss": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "HEC-DSS historical timeseries"
+        },
+        "dam_safety_modifications": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Dam safety modification info"
+        },
+        "modeling_guidance": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "FFRD dam modeling job aid"
+        },
+        "rating_curves_plot": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Rating curves visualization"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "title": "FFRD Job Aid: Levee Modeling Standards",
+  "description": "Comprehensive guidance for modeling levee systems including geometric representation, hydraulic parameters, and data quality requirements for flood risk detection applications.",
+  "document_type": "technical_guidance",
+  "version": "1.0.0",
+  "publication_date": "2025-06-15",
+  "authors": [
+    "Future of Flood Risk Detection (FFRD) Technical Team"
+  ],
+  "topics": [
+    "Levee Modeling",
+    "Hydraulic Analysis",
+    "Geometric Data Capture",
+    "Quality Assurance",
+    "STAC Metadata Standards"
+  ],
+  "abstract": "This job aid provides standardized procedures for capturing, processing, and modeling levee system data for use in flood risk detection applications. It covers geometric data requirements, hydraulic parameter specification, metadata standards, and quality control procedures to ensure consistency across FFRD levee catalogs.",
+  "sections": [
+    "Levee System Identification",
+    "Geometric Data Requirements",
+    "Hydraulic Parameter Specification",
+    "NLD Integration Guidelines",
+    "STAC Metadata Standards",
+    "Quality Control Procedures"
+  ]
+}

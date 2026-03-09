@@ -1,0 +1,542 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Feature",
+  "id": "dam-nid-tx08008",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -97.0554,
+          33.3532
+        ],
+        [
+          -97.0421,
+          33.3532
+        ],
+        [
+          -97.0421,
+          33.2145
+        ],
+        [
+          -97.0554,
+          33.2145
+        ],
+        [
+          -97.0554,
+          33.3532
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -97.0554,
+    33.2145,
+    -97.0421,
+    33.3532
+  ],
+  "properties": {
+    "title": "Trinity Dam (Ray Roberts Lake)",
+    "description": "Complete dataset collection for Trinity Dam (Ray Roberts Lake) managed by USACE Fort Worth District. This collection includes the dam infrastructure metadata, structural characteristics, rating curves, associated USGS gages (08051100, 08051135), bathymetric surveys, and operational datasets. Each component is represented as a separate STAC item enabling precise spatial-temporal representation and seamless integration with USGS Water Data APIs and NID APIs.",
+    "datetime": "2022-08-15T12:00:00Z",
+    "start_datetime": "1986-01-01T00:00:00Z",
+    "end_datetime": null,
+    "created": "2026-02-06T00:00:00Z",
+    "updated": "2026-02-06T00:00:00Z",
+    "version": "1.0.0",
+    "proj:epsg": 4326,
+    "nid:federal_id": "TX08008",
+    "nid:old_federal_id": "TX08008",
+    "nid:state_fed_id": "TX08008",
+    "nid:dam_name": "Ray Roberts Dam",
+    "nid:other_names": "Ray Roberts Lake",
+    "nid:former_names": "Aubry Dam",
+    "nid:owner": "USACE - Fort Worth District",
+    "nid:owner_type": "Federal",
+    "nid:primary_purpose": "Flood Control",
+    "nid:all_purposes": [
+      "Flood Control",
+      "Water Supply",
+      "Recreation",
+      "Fish and Wildlife"
+    ],
+    "FFRD:project_title": "trinity",
+    "FFRD:project_start": "2023",
+    "FFRD:project_end": "2025",
+    "FFRD:project_status": "started",
+    "survey:date": "2022-08-15",
+    "survey:method": "Multibeam Sonar",
+    "survey:contractor": "USACE Fort Worth District",
+    "survey:vertical_datum": "NAVD88",
+    "survey:horizontal_datum": "NAD83",
+    "survey:coordinate_system": "NAD83 Conus Albers (EPSG:5070)",
+    "survey:accuracy_vertical_ft": 0.5,
+    "survey:accuracy_horizontal_ft": 3.0,
+    "survey:water_surface_elevation_ft": 492.0,
+    "survey:coverage_percent": 98.5,
+    "reservoir_name": "Ray Roberts Lake",
+    "reservoir_area_acres": 29350,
+    "elevation_range_ft": [
+      463.0,
+      542.0
+    ],
+    "nid:operational_status": "Active",
+    "nid:year_completed": 1986,
+    "nid:dam_height_ft": 141,
+    "nid:hydraulic_height_ft": 136,
+    "nid:structural_height_ft": 141,
+    "nid:nid_height_ft": 141,
+    "nid:dam_length_ft": 14980,
+    "nid:dam_type": "Earth",
+    "nid:core_type": "Earthfill",
+    "nid:foundation_type": [
+      "Clay",
+      "Rock"
+    ],
+    "nid:spillway_type": "Controlled",
+    "nid:spillway_width_ft": 100,
+    "nid:max_discharge_cfs": 14500,
+    "nid:drainage_area_sqmi": 692,
+    "nid:max_storage_acre_ft": 1931900,
+    "nid:normal_storage_acre_ft": 799600,
+    "nid:nid_storage_acre_ft": 1931900,
+    "nid:surface_area_acres": 29350,
+    "nid:volume_cubic_yards": 18000000,
+    "nid:inspection_date": "2025-02-18",
+    "nid:inspection_frequency_years": 5,
+    "nid:eap_last_revised": "2021-11-17",
+    "nid:emergency_contacts_updated": "2025-10-09",
+    "nid:river": "ELM FORK OF THE TRINITY RIVER",
+    "nid:city": "AUBREY",
+    "nid:county": "Denton",
+    "nid:state": "Texas",
+    "nid:congressional_district": "Congressional District 26, Texas",
+    "nid:fema_region": "6",
+    "nid:usace_district": "Fort Worth District",
+    "sci:citation": "U.S. Army Corps of Engineers (USACE). National Inventory of Dams (NID). https://nid.usace.army.mil/"
+  },
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+  ],
+  "assets": {
+    "nid_inventory": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX08008/inventory",
+      "type": "application/json",
+      "title": "NID Dam Inventory Data",
+      "description": "Complete National Inventory of Dams metadata including dam characteristics, hazard classification, inspection dates, and operational status",
+      "roles": [
+        "metadata",
+        "general-info"
+      ],
+      "nid:federal_id": "TX08008",
+      "nid:year_completed": 1986,
+      "nid:dam_height_ft": 141,
+      "nid:hydraulic_height_ft": 136,
+      "nid:structural_height_ft": 141,
+      "nid:nid_height_ft": 141,
+      "nid:dam_length_ft": 14980,
+      "nid:dam_type": "Earth",
+      "nid:core_type": "Earthfill",
+      "nid:foundation_type": [
+        "Clay",
+        "Rock"
+      ],
+      "nid:spillway_type": "Controlled",
+      "nid:spillway_width_ft": 100,
+      "nid:max_discharge_cfs": 14500,
+      "nid:drainage_area_sqmi": 692,
+      "nid:max_storage_acre_ft": 1931900,
+      "nid:normal_storage_acre_ft": 799600,
+      "nid:nid_storage_acre_ft": 1931900,
+      "nid:surface_area_acres": 29350,
+      "nid:volume_cubic_yards": 18000000,
+      "nid:operational_status": "Active",
+      "nid:inspection_date": "2025-02-18",
+      "nid:inspection_frequency_years": 5,
+      "nid:eap_last_revised": "2021-11-17",
+      "nid:emergency_contacts_updated": "2025-10-09",
+      "nid:river": "ELM FORK OF THE TRINITY RIVER",
+      "nid:city": "AUBREY",
+      "nid:county": "Denton",
+      "nid:state": "Texas",
+      "nid:congressional_district": "Congressional District 26, Texas",
+      "nid:fema_region": "6",
+      "nid:usace_district": "Fort Worth District",
+      "nid:latitude": 33.3532219360001,
+      "nid:longitude": -97.05539702,
+      "nid:data_updated": "2026-01-30T17:25:31.504Z"
+    },
+    "nid_outlet_gates": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX08008/outlet-gates",
+      "type": "application/json",
+      "title": "NID Outlet Gates Details",
+      "description": "Detailed specifications for outlet structures, gates, and release mechanisms",
+      "roles": [
+        "data",
+        "structural-info"
+      ],
+      "nid:federal_id": "TX08008"
+    },
+    "nid_modifications": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX08008/modifications",
+      "type": "application/json",
+      "title": "NID Dam Modifications History",
+      "description": "Historical record of dam modifications, upgrades, and structural changes",
+      "roles": [
+        "metadata",
+        "structural-info",
+        "provenance"
+      ],
+      "nid:federal_id": "TX08008"
+    },
+    "nid_associated_structures": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX08008/associated-structures",
+      "type": "application/json",
+      "title": "NID Associated Structures",
+      "description": "Information about associated structures such as dikes, levees, and auxiliary dams",
+      "roles": [
+        "data",
+        "structural-info"
+      ],
+      "nid:federal_id": "TX08008"
+    },
+    "nid_data_source": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX08008/data-source",
+      "type": "application/json",
+      "title": "NID Data Source Information",
+      "description": "Provenance information about data sources, steward organizations, and data quality",
+      "roles": [
+        "metadata",
+        "provenance"
+      ],
+      "nid:federal_id": "TX08008"
+    },
+    "nid_risk_inventory": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX08008/external-risk-inventory",
+      "type": "application/json",
+      "title": "NID External Risk Inventory",
+      "description": "Risk assessment data including potential failure modes, consequence analysis, and risk classification",
+      "roles": [
+        "data",
+        "general-info"
+      ],
+      "nid:federal_id": "TX08008",
+      "nid:hazard_potential": "High"
+    },
+    "nid_attachments": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX08008/attachments",
+      "type": "application/json",
+      "title": "NID Dam Attachments",
+      "description": "Reference documents, photos, reports, and other attachments associated with the dam from NID",
+      "roles": [
+        "metadata",
+        "general-info"
+      ],
+      "nid:federal_id": "TX08008"
+    },
+    "structural_information": {
+      "href": "./data/trinity_dam_structural_info.parquet",
+      "type": "application/x-parquet",
+      "title": "Trinity Dam Structural Information",
+      "description": "Physical and hydraulic characteristics including crest elevations, outlet structures, and spillways",
+      "roles": [
+        "data",
+        "structural-info"
+      ],
+      "file:size": 8192,
+      "table:row_count": 1,
+      "version": "1.0.0",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "rating_curves": {
+      "href": "./data/trinity_dam_rating_curves.parquet",
+      "type": "application/x-parquet",
+      "title": "Trinity Dam Rating Curves",
+      "description": "Elevation-storage-discharge relationships for reservoir routing and gate operations",
+      "roles": [
+        "data",
+        "rating-curves"
+      ],
+      "file:size": 16384,
+      "table:row_count": 150,
+      "version": "1.0.0",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "rating_curves_plot": {
+      "href": "./visualizations/trinity_dam_rating_curves.png",
+      "type": "image/png",
+      "title": "Rating Curves Visualization",
+      "description": "Graphical plot of elevation-storage and elevation-discharge relationships",
+      "roles": [
+        "overview",
+        "rating-curves",
+        "visualization"
+      ],
+      "file:size": 153600,
+      "version": "1.0.0",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "lake_boundary": {
+      "href": "./data/Lake_Boundary.shp",
+      "type": "application/x-shapefile",
+      "title": "Ray Roberts Lake Boundary",
+      "description": "Shapefile polygon representing the boundary of Ray Roberts Lake reservoir at normal pool elevation",
+      "roles": [
+        "data",
+        "boundary",
+        "vector"
+      ],
+      "file:size": 524288,
+      "proj:epsg": 5070,
+      "version": "1.0.0",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "reservoir_bathymetry": {
+      "href": "./data/trinity_reservoir_bathymetry.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Trinity Reservoir Bathymetry DEM",
+      "description": "Cloud-optimized GeoTIFF of Ray Roberts Lake reservoir bottom elevations from 2022 multibeam sonar survey",
+      "roles": [
+        "data",
+        "bathymetry",
+        "raster"
+      ],
+      "file:size": 52428800,
+      "proj:epsg": 5070,
+      "raster:bands": [
+        {
+          "name": "elevation",
+          "description": "Reservoir bottom elevation in feet (NAVD88)",
+          "data_type": "float32",
+          "unit": "feet",
+          "nodata": -9999,
+          "statistics": {
+            "minimum": 463.0,
+            "maximum": 542.0,
+            "mean": 485.5,
+            "stddev": 15.2
+          }
+        }
+      ],
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "bathymetry_curves": {
+      "href": "./data/trinity_reservoir_storage_curves.parquet",
+      "type": "application/x-parquet",
+      "title": "Elevation-Storage-Area Curves",
+      "description": "Derived relationships between elevation, storage volume, and surface area from bathymetry",
+      "roles": [
+        "data",
+        "bathymetry",
+        "derived"
+      ],
+      "file:size": 16384,
+      "table:row_count": 80,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "bathymetry_contours": {
+      "href": "./data/trinity_reservoir_contours.geojson",
+      "type": "application/geo+json",
+      "title": "Bathymetric Contours",
+      "description": "Contour lines at 5-foot intervals representing reservoir bottom elevations",
+      "roles": [
+        "data",
+        "bathymetry",
+        "vector"
+      ],
+      "file:size": 2097152,
+      "proj:epsg": 5070,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "cross_sections": {
+      "href": "./data/trinity_reservoir_cross_sections.json",
+      "type": "application/json",
+      "title": "Reservoir Cross Sections",
+      "description": "Cross-sectional profiles through the reservoir for modeling applications",
+      "roles": [
+        "data",
+        "bathymetry"
+      ],
+      "file:size": 32768,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "survey_metadata": {
+      "href": "./data/trinity_bathymetry_survey_metadata.json",
+      "type": "application/json",
+      "title": "Bathymetric Survey Metadata",
+      "description": "Detailed metadata about survey methods, equipment, accuracy, and quality control",
+      "roles": [
+        "metadata",
+        "bathymetry"
+      ],
+      "file:size": 16384,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "bathymetry_visualization": {
+      "href": "./visualizations/trinity_reservoir_bathymetry.png",
+      "type": "image/png",
+      "title": "Bathymetry Visualization",
+      "description": "Hillshade visualization of Trinity Reservoir underwater topography",
+      "roles": [
+        "overview",
+        "bathymetry",
+        "visualization"
+      ],
+      "file:size": 409600,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "thumbnail": {
+      "href": "./visualizations/bathymetry_thumbnail.png",
+      "type": "image/png",
+      "title": "Bathymetry Survey Overview",
+      "description": "Thumbnail showing survey coverage and elevation distribution",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 102400,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "operational_records_dss": {
+      "href": "TODO: populate before deployment",
+      "type": "application/octet-stream",
+      "title": "HEC-DSS Operational Records",
+      "description": "Historical time series data including pool elevations, releases, and inflows in HEC-DSS format",
+      "roles": [
+        "data",
+        "timeseries",
+        "operational-records"
+      ],
+      "_placeholder": true
+    },
+    "risk_assessment_summary": {
+      "href": "TODO: populate before deployment",
+      "type": "application/json",
+      "title": "Risk Assessment Summary",
+      "description": "Summary of risk assessment including classification rationale, potential failure scenarios, and risk management measures",
+      "roles": [
+        "metadata",
+        "risk-assessment"
+      ],
+      "_placeholder": true
+    },
+    "dam_safety_modifications": {
+      "href": "TODO: populate before deployment",
+      "type": "text/html",
+      "title": "Dam Safety Modifications Project",
+      "description": "Information about ongoing dam safety modifications",
+      "roles": [
+        "metadata",
+        "documentation"
+      ],
+      "_placeholder": true
+    },
+    "modeling_guidance": {
+      "href": "../shared/ffrd-job-aid-dam-modeling.json",
+      "type": "application/json",
+      "title": "FFRD Job Aid - Dam Modeling",
+      "description": "Guidance document for modeling dam systems in flood risk assessments",
+      "roles": [
+        "metadata",
+        "documentation"
+      ],
+      "version": "1.0.0"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FFRD Dams Catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FFRD Dams Catalog"
+    },
+    {
+      "rel": "self",
+      "href": "./item.json",
+      "type": "application/geo+json",
+      "title": "Trinity Dam (Ray Roberts Lake)"
+    },
+    {
+      "rel": "related",
+      "href": "./gage-08051100/item.json",
+      "type": "application/geo+json",
+      "title": "USGS Gage 08051100"
+    },
+    {
+      "rel": "related",
+      "href": "./gage-08051135/item.json",
+      "type": "application/geo+json",
+      "title": "USGS Gage 08051135"
+    },
+    {
+      "rel": "related",
+      "href": "../ras-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-RAS Model (placeholder)",
+      "_placeholder": true
+    },
+    {
+      "rel": "via",
+      "href": "https://nid.usace.army.mil/",
+      "type": "text/html",
+      "title": "National Inventory of Dams"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.swf-wc.usace.army.mil/rayroberts/",
+      "type": "text/html",
+      "title": "USACE Ray Roberts Lake Website"
+    },
+    {
+      "rel": "related",
+      "href": "../hms-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-HMS Hydrologic Model — FFRD Trinity (placeholder)",
+      "_placeholder": true
+    }
+  ]
+}

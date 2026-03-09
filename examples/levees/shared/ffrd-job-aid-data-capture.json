@@ -1,0 +1,26 @@
+{
+  "title": "FFRD Job Aid: Levee Data Capture Requirements",
+  "description": "Field data collection standards and procedures for levee infrastructure documentation, including required measurements, coordinate systems, and attribute specifications.",
+  "document_type": "technical_guidance",
+  "version": "1.0.0",
+  "publication_date": "2025-08-20",
+  "authors": [
+    "Future of Flood Risk Detection (FFRD) Field Operations Team"
+  ],
+  "topics": [
+    "Field Data Collection",
+    "Levee Surveying",
+    "Attribute Documentation",
+    "Coordinate Systems",
+    "Quality Standards"
+  ],
+  "abstract": "This job aid establishes standardized field data collection procedures for levee infrastructure. It specifies required measurements, acceptable survey methods, coordinate system requirements, attribute schemas, and quality assurance protocols to ensure consistent and accurate data capture across all FFRD levee projects.",
+  "sections": [
+    "Survey Equipment Requirements",
+    "Coordinate System Specifications",
+    "Required Measurements",
+    "Attribute Collection Standards",
+    "Photo Documentation Guidelines",
+    "Data Validation Procedures"
+  ]
+}

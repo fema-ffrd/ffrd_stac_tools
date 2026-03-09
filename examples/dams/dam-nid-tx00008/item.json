@@ -1,0 +1,343 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Feature",
+  "id": "dam-nid-tx00008",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -96.99488,
+      33.0693152740001
+    ]
+  },
+  "bbox": [
+    -96.99488,
+    33.0693152740001,
+    -96.99488,
+    33.0693152740001
+  ],
+  "properties": {
+    "title": "Lewisville Dam (Lewisville Lake)",
+    "description": "Complete dataset collection for Lewisville Dam (Lewisville Lake) managed by USACE Fort Worth District. This collection includes the dam infrastructure metadata, structural characteristics, rating curves, risk assessments, and operational datasets. Built in 1955, Lewisville Dam provides flood risk reduction, hydropower, and water supply for the Dallas-Fort Worth metropolitan area. Each component is represented as a separate STAC item enabling precise spatial-temporal representation and seamless integration with USGS Water Data APIs and NID APIs.",
+    "datetime": null,
+    "start_datetime": "1955-01-01T00:00:00Z",
+    "end_datetime": null,
+    "created": "2026-02-10T00:00:00Z",
+    "updated": "2026-02-10T00:00:00Z",
+    "version": "1.0.0",
+    "proj:epsg": 4326,
+    "nid:federal_id": "TX00008",
+    "nid:old_federal_id": "TX00008",
+    "nid:state_fed_id": "TX00008",
+    "nid:dam_name": "Lewisville Dam",
+    "nid:other_names": null,
+    "nid:former_names": "Garza Little Elm Dam",
+    "nid:owner": "USACE - Fort Worth District",
+    "nid:owner_type": "Federal",
+    "nid:primary_purpose": "Flood Control",
+    "nid:all_purposes": [
+      "Flood Control",
+      "Recreation",
+      "Water Supply",
+      "Fish and Wildlife",
+      "Hydroelectric"
+    ],
+    "FFRD:project_title": "trinity",
+    "FFRD:project_start": "2023",
+    "FFRD:project_end": "2025",
+    "FFRD:project_status": "started",
+    "nid:operational_status": "Active",
+    "nid:year_completed": 1955,
+    "nid:dam_height_ft": 130,
+    "nid:hydraulic_height_ft": 118,
+    "nid:structural_height_ft": 135,
+    "nid:nid_height_ft": 35,
+    "nid:dam_length_ft": 32328,
+    "nid:dam_type": "Earth",
+    "nid:core_type": "Earthfill",
+    "nid:foundation_type": [
+      "Clay"
+    ],
+    "nid:spillway_type": "Uncontrolled",
+    "nid:spillway_width_ft": 560,
+    "nid:max_discharge_cfs": null,
+    "nid:drainage_area_sqmi": 1660,
+    "nid:max_storage_acre_ft": 1804300,
+    "nid:normal_storage_acre_ft": 618400,
+    "nid:nid_storage_acre_ft": 1804300,
+    "nid:surface_area_acres": 23280,
+    "nid:volume_cubic_yards": 14422000,
+    "nid:inspection_date": "2024-02-28",
+    "nid:inspection_frequency_years": 5,
+    "nid:eap_last_revised": "2021-09-24",
+    "nid:emergency_contacts_updated": "2025-10-09",
+    "nid:river": "ELM FORK OF THE TRINITY RIVER",
+    "nid:city": "LEWISVILLE",
+    "nid:county": "Denton",
+    "nid:state": "Texas",
+    "nid:congressional_district": "Congressional District 26, Texas",
+    "nid:fema_region": "6",
+    "nid:usace_district": "Fort Worth District",
+    "sci:citation": "U.S. Army Corps of Engineers (USACE). National Inventory of Dams (NID). https://nid.usace.army.mil/"
+  },
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json"
+  ],
+  "assets": {
+    "nid_inventory": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX00008/inventory",
+      "type": "application/json",
+      "title": "NID Dam Inventory Data",
+      "description": "Complete National Inventory of Dams metadata including dam characteristics, hazard classification, inspection dates, and operational status. Includes comprehensive risk assessment and project description.",
+      "roles": [
+        "metadata",
+        "general-info"
+      ],
+      "nid:federal_id": "TX00008",
+      "nid:year_completed": 1955,
+      "nid:dam_height_ft": 130,
+      "nid:hydraulic_height_ft": 118,
+      "nid:structural_height_ft": 135,
+      "nid:nid_height_ft": 35,
+      "nid:dam_length_ft": 32328,
+      "nid:dam_type": "Earth",
+      "nid:core_type": "Earthfill",
+      "nid:foundation_type": [
+        "Clay"
+      ],
+      "nid:spillway_type": "Uncontrolled",
+      "nid:spillway_width_ft": 560,
+      "nid:max_discharge_cfs": null,
+      "nid:drainage_area_sqmi": 1660,
+      "nid:max_storage_acre_ft": 1804300,
+      "nid:normal_storage_acre_ft": 618400,
+      "nid:nid_storage_acre_ft": 1804300,
+      "nid:surface_area_acres": 23280,
+      "nid:volume_cubic_yards": 14422000,
+      "nid:operational_status": "Active",
+      "nid:inspection_date": "2024-02-28",
+      "nid:inspection_frequency_years": 5,
+      "nid:eap_last_revised": "2021-09-24",
+      "nid:emergency_contacts_updated": "2025-10-09",
+      "nid:river": "ELM FORK OF THE TRINITY RIVER",
+      "nid:city": "LEWISVILLE",
+      "nid:county": "Denton",
+      "nid:state": "Texas",
+      "nid:congressional_district": "Congressional District 26, Texas",
+      "nid:fema_region": "6",
+      "nid:usace_district": "Fort Worth District",
+      "nid:latitude": 33.0693152740001,
+      "nid:longitude": -96.99488,
+      "nid:data_updated": "2026-01-30T17:23:51.567Z"
+    },
+    "nid_outlet_gates": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX00008/outlet-gates",
+      "type": "application/json",
+      "title": "NID Outlet Gates Details",
+      "description": "Detailed specifications for outlet structures, gates, and release mechanisms including the powerhouse components",
+      "roles": [
+        "data",
+        "structural-info"
+      ],
+      "nid:federal_id": "TX00008"
+    },
+    "nid_modifications": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX00008/modifications",
+      "type": "application/json",
+      "title": "NID Dam Modifications History",
+      "description": "Historical record of dam modifications, upgrades, and structural changes. Includes dam safety modifications currently under construction.",
+      "roles": [
+        "metadata",
+        "structural-info",
+        "provenance"
+      ],
+      "nid:federal_id": "TX00008"
+    },
+    "nid_associated_structures": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX00008/associated-structures",
+      "type": "application/json",
+      "title": "NID Associated Structures",
+      "description": "Information about associated structures such as dikes, levees, and auxiliary dams",
+      "roles": [
+        "data",
+        "structural-info"
+      ],
+      "nid:federal_id": "TX00008"
+    },
+    "nid_data_source": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX00008/data-source",
+      "type": "application/json",
+      "title": "NID Data Source Information",
+      "description": "Provenance information about data sources, steward organizations, and data quality",
+      "roles": [
+        "metadata",
+        "provenance"
+      ],
+      "nid:federal_id": "TX00008"
+    },
+    "nid_risk_inventory": {
+      "href": "https://nid.sec.usace.army.mil/api/dams/TX00008/external-risk-inventory",
+      "type": "application/json",
+      "title": "NID External Risk Inventory",
+      "description": "Risk assessment data including consequence estimates and hazard potential classification. Dam classified as high risk based on 2014 assessment.",
+      "roles": [
+        "data",
+        "risk-assessment"
+      ],
+      "nid:federal_id": "TX00008",
+      "nid:hazard_potential": "High",
+      "nid:risk_classification": "High",
+      "nid:dsac_assigned_date": "2014-10-29"
+    },
+    "usace_water_data": {
+      "href": "https://water.usace.army.mil/cda/reporting/providers/swf/locations/lewt2",
+      "type": "text/html",
+      "title": "USACE Water Management Data",
+      "description": "Real-time and historical water level, storage, and release data from USACE water control system",
+      "roles": [
+        "data",
+        "timeseries",
+        "operational-records"
+      ]
+    },
+    "structural_data": {
+      "href": "./lewisville_dam_structural_data.parquet",
+      "type": "application/x-parquet",
+      "title": "Structural Characteristics",
+      "description": "Dam physical and hydraulic characteristics including dimensions, materials, and design specifications",
+      "roles": [
+        "data",
+        "structural-info"
+      ],
+      "file:size": 24576,
+      "table:row_count": 1,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "rating_curves": {
+      "href": "./lewisville_dam_rating_curves.parquet",
+      "type": "application/x-parquet",
+      "title": "Rating Curves",
+      "description": "Elevation-storage-discharge relationships for reservoir operations and flood management",
+      "roles": [
+        "data",
+        "rating-curves"
+      ],
+      "file:size": 65536,
+      "table:row_count": 100,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "risk_assessment_summary": {
+      "href": "./lewisville_dam_risk_summary.json",
+      "type": "application/json",
+      "title": "Risk Assessment Summary",
+      "description": "Summary of 2014 risk assessment including classification rationale, potential failure scenarios, and risk management measures",
+      "roles": [
+        "metadata",
+        "risk-assessment"
+      ],
+      "file:size": 16384,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "operational_records_dss": {
+      "href": "./lewisville_operational_records.dss",
+      "type": "application/octet-stream",
+      "title": "HEC-DSS Operational Records",
+      "description": "Historical time series data including pool elevations, releases, and inflows in HEC-DSS format",
+      "roles": [
+        "data",
+        "timeseries",
+        "operational-records"
+      ],
+      "file:size": 10485760,
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "dam_safety_modifications": {
+      "href": "https://www.swf.usace.army.mil/Home/Lewisville-Lake-Dam/",
+      "type": "text/html",
+      "title": "Dam Safety Modifications Project",
+      "description": "Information about ongoing dam safety modifications including downstream filter berm, seepage collection, spillway improvements, and slope stability measures",
+      "roles": [
+        "metadata",
+        "documentation"
+      ]
+    },
+    "modeling_guidance": {
+      "href": "../shared/ffrd-job-aid-dam-modeling.json",
+      "type": "application/json",
+      "title": "FFRD Job Aid - Dam Modeling",
+      "description": "Guidance document for modeling dam systems in flood risk assessments",
+      "roles": [
+        "metadata",
+        "documentation"
+      ],
+      "version": "1.0.0",
+      "sci:citation": "FFRD Technical Team (2025). FFRD Job Aid: Dam and Reservoir Modeling Standards. Future of Flood Risk Detection.",
+      "storage:platform": "aws-s3",
+      "storage:region": "us-east-1",
+      "storage:tier": "STANDARD",
+      "storage:requester_pays": false
+    },
+    "rating_curves_plot": {
+      "href": "TODO: populate before deployment",
+      "type": "image/png",
+      "title": "Rating Curves Visualization",
+      "description": "Graphical plot of elevation-storage and elevation-discharge relationships",
+      "roles": [
+        "overview",
+        "rating-curves",
+        "visualization"
+      ],
+      "_placeholder": true
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FFRD Dams Catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "FFRD Dams Catalog"
+    },
+    {
+      "rel": "self",
+      "href": "./item.json",
+      "type": "application/geo+json",
+      "title": "Lewisville Dam (Lewisville Lake)"
+    },
+    {
+      "rel": "related",
+      "href": "../ras-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-RAS Model (placeholder)",
+      "_placeholder": true
+    },
+    {
+      "rel": "related",
+      "href": "../hms-placeholder/item.json",
+      "type": "application/json",
+      "title": "HEC-HMS Hydrologic Model — FFRD Trinity (placeholder)",
+      "_placeholder": true
+    }
+  ]
+}

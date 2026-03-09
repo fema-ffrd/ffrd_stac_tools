@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/gages/catalog-schema.json",
+  "title": "FFRD Gages Catalog Schema",
+  "description": "JSON Schema for validating the FFRD USGS Gages STAC Catalog. This is a minimal catalog whose single child is a Collection that contains all gage items for the watershed. The catalog carries FFRD project metadata and the version extension but does not carry extent, providers, or keywords (those are on the Collection).",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "links",
+    "stac_extensions",
+    "version",
+    "FFRD:project_title",
+    "FFRD:project_start",
+    "FFRD:project_end",
+    "FFRD:project_status"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version."
+    },
+    "type": {
+      "type": "string",
+      "const": "Catalog",
+      "description": "STAC object type."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Catalog identifier. Typically encodes watershed name and data source, e.g. 'SouthPlatte_USGS_Gage_Catalog'."
+    },
+    "title": {
+      "type": "string",
+      "description": "Optional human-readable title of the catalog."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Description of the gage catalog and watershed scope."
+    },
+    "version": {
+      "type": "string",
+      "description": "Catalog version (version STAC extension field)."
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "description": "STAC extension URIs in use. Must include at least the version extension.",
+      "contains": {
+        "const": "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/link" },
+      "allOf": [
+        {
+          "contains": {
+            "properties": { "rel": { "const": "root" } },
+            "required": ["rel"]
+          },
+          "description": "Must have a root link (self-referencing for a root catalog)."
+        },
+        {
+          "contains": {
+            "properties": {
+              "rel":  { "const": "child" },
+              "href": { "pattern": "collection\\.json$" }
+            },
+            "required": ["rel", "href"]
+          },
+          "description": "Must have at least one child link pointing to a collection.json. The gage catalog delegates its items to a single subordinate Collection."
+        }
+      ],
+      "description": "Navigation links. Must contain a root self-reference and at least one child link to the gages Collection."
+    },
+    "FFRD:project_title": {
+      "type": "string",
+      "description": "FFRD project name (e.g. 'trinity')."
+    },
+    "FFRD:project_start": {
+      "type": "string",
+      "description": "Year the FFRD project started."
+    },
+    "FFRD:project_end": {
+      "type": "string",
+      "description": "Expected year the FFRD project ends."
+    },
+    "FFRD:project_status": {
+      "type": "string",
+      "enum": ["not-started", "started", "complete"],
+      "description": "Current status of the FFRD project."
+    }
+  },
+  "$defs": {
+    "link": {
+      "type": "object",
+      "required": ["rel", "href"],
+      "properties": {
+        "rel":   { "type": "string" },
+        "href":  { "type": "string" },
+        "type":  { "type": "string" },
+        "title": { "type": "string" }
+      }
+    }
+  }
+}

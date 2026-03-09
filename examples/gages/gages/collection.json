@@ -1,0 +1,1332 @@
+{
+  "type": "Collection",
+  "id": "gages",
+  "stac_version": "1.1.0",
+  "description": "STAC collection generated from gage items.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06693800/06693800.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06693980/06693980.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06694100/06694100.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06694400/06694400.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06694700/06694700.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06695000/06695000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06696000/06696000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06696980/06696980.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06697100/06697100.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06697200/06697200.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06697450/06697450.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06698000/06698000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06698500/06698500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06699000/06699000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06699005/06699005.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06699500/06699500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06700000/06700000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06700500/06700500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06701500/06701500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06701550/06701550.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06701620/06701620.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06701700/06701700.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06701900/06701900.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06701970/06701970.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06702000/06702000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06704500/06704500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06705500/06705500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06706000/06706000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06706400/06706400.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06706600/06706600.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06706800/06706800.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06707000/06707000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06707500/06707500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06708000/06708000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06708600/06708600.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06708690/06708690.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06708750/06708750.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06708800/06708800.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06709000/06709000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06709500/06709500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06709530/06709530.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06709740/06709740.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06709910/06709910.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06710000/06710000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06710150/06710150.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06710247/06710247.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06710385/06710385.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06710500/06710500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06710605/06710605.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06710992/06710992.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06710995/06710995.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711040/06711040.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711500/06711500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711515/06711515.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711545/06711545.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711555/06711555.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711565/06711565.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711570/06711570.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711575/06711575.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711618/06711618.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711770/06711770.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06711780/06711780.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06712000/06712000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06712500/06712500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06713000/06713000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06713300/06713300.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06713500/06713500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714000/06714000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714100/06714100.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714130/06714130.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714215/06714215.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714220/06714220.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714360/06714360.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714400/06714400.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714500/06714500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714600/06714600.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06714800/06714800.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06715000/06715000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06716100/06716100.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06716500/06716500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06717000/06717000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06717400/06717400.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06718300/06718300.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06718550/06718550.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719000/06719000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719500/06719500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719505/06719505.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719526/06719526.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719560/06719560.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719725/06719725.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719735/06719735.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719740/06719740.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719840/06719840.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06719845/06719845.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06720000/06720000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06720330/06720330.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06720415/06720415.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06720417/06720417.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06720460/06720460.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06720500/06720500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06720820/06720820.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06720990/06720990.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06721000/06721000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06721500/06721500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06722000/06722000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06722500/06722500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06723400/06723400.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06724000/06724000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06724500/06724500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06724970/06724970.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06725000/06725000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06725450/06725450.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06725500/06725500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06726900/06726900.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06727000/06727000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06727410/06727410.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06727500/06727500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06729000/06729000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06729300/06729300.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06729500/06729500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06730160/06730160.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06730200/06730200.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06730300/06730300.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06730400/06730400.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06730500/06730500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06730525/06730525.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06731000/06731000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06732000/06732000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06733000/06733000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06734500/06734500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06735500/06735500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06736000/06736000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06736500/06736500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06738000/06738000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06739500/06739500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06741000/06741000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06741500/06741500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06741510/06741510.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06742000/06742000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06744000/06744000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06746095/06746095.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06746100/06746100.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06746110/06746110.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06747500/06747500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06748000/06748000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06748200/06748200.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06748510/06748510.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06748530/06748530.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06748600/06748600.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06749000/06749000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06751145/06751145.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06751150/06751150.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06751490/06751490.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06751500/06751500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06752000/06752000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06752260/06752260.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06752280/06752280.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06752500/06752500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06753400/06753400.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06753500/06753500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06753600/06753600.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06753990/06753990.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06754000/06754000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06754500/06754500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06755000/06755000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06755500/06755500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06755800/06755800.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06755840/06755840.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06755860/06755860.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06755880/06755880.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06755960/06755960.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06756000/06756000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06756100/06756100.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06756995/06756995.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06757000/06757000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06758000/06758000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06758200/06758200.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06758500/06758500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06759000/06759000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06759100/06759100.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06759500/06759500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06759910/06759910.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06760000/06760000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06760500/06760500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06761000/06761000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06761500/06761500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06762500/06762500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06763500/06763500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06764000/06764000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06764880/06764880.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06765000/06765000.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./06765500/06765500.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -106.0636293,
+          38.90526996,
+          -100.7732011,
+          41.31109088
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-01-07T13:30:30.829747Z",
+          "2026-01-07T13:37:25.536852Z"
+        ]
+      ]
+    }
+  },
+  "license": "CC0-1.0",
+  "assets": {
+    "geojson": {
+      "href": "gages.geojson",
+      "type": "application/geo+json",
+      "title": "Gages GeoJSON",
+      "description": "GeoJSON FeatureCollection containing point geometries and basic metadata for all USGS gage sites in this collection.",
+      "roles": [
+        "data",
+        "overview"
+      ]
+    },
+    "all_gages_ams": {
+      "href": "all_gages_ams.pq",
+      "type": "application/x-parquet",
+      "title": "All-Gages Annual Maxima Series",
+      "description": "Consolidated Parquet file containing Annual Maxima Series (AMS) records for all gage sites in this collection. Suitable for watershed-scale flood frequency analysis.",
+      "table:columns": [
+        {
+          "name": "year",
+          "type": "int",
+          "description": "Water year of the annual peak"
+        },
+        {
+          "name": "peak_va",
+          "type": "float",
+          "description": "Annual maximum peak streamflow (cubic feet per second)"
+        },
+        {
+          "name": "peak_dt",
+          "type": "str",
+          "description": "Date of annual peak (ISO 8601)"
+        },
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        },
+        {
+          "name": "station_nm",
+          "type": "str",
+          "description": "USGS station name"
+        },
+        {
+          "name": "huc_cd",
+          "type": "str",
+          "description": "Hydrologic Unit Code"
+        },
+        {
+          "name": "drain_area_va",
+          "type": "float",
+          "description": "Contributing drainage area (square miles)"
+        }
+      ],
+      "roles": [
+        "data"
+      ]
+    },
+    "all_gages_time_range": {
+      "href": "all_gages_time_range.pq",
+      "type": "application/x-parquet",
+      "title": "All-Gages Valid Time Range",
+      "description": "Parquet file summarizing the valid period-of-record (begin date / end date) for each gage site in this collection.",
+      "table:columns": [
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        },
+        {
+          "name": "station_nm",
+          "type": "str",
+          "description": "USGS station name"
+        },
+        {
+          "name": "huc_cd",
+          "type": "str",
+          "description": "Hydrologic Unit Code"
+        },
+        {
+          "name": "begin_date",
+          "type": "str",
+          "description": "Record start date (ISO 8601)"
+        },
+        {
+          "name": "end_date",
+          "type": "str",
+          "description": "Record end date (ISO 8601)"
+        },
+        {
+          "name": "drain_area_va",
+          "type": "float",
+          "description": "Contributing drainage area (square miles)"
+        }
+      ],
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "version": "1.0.0",
+  "sci:citation": "U.S. Geological Survey, 2026, National Water Information System data available on the World Wide Web (USGS Water Data for the Nation), accessed January 7, 2026, at https://waterdata.usgs.gov/nwis/",
+  "item_assets": {
+    "flow_stats": {
+      "title": "Flow Statistics",
+      "description": "Parquet file containing USGS streamflow statistics (daily-values summary) for the gage site including mean, median, minimum, maximum, and percentile flows.",
+      "type": "application/x-parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "statistic_cd",
+          "type": "str",
+          "description": "USGS statistic code (e.g., 00001=max, 00003=mean)"
+        },
+        {
+          "name": "statistic_nm",
+          "type": "str",
+          "description": "USGS statistic name"
+        },
+        {
+          "name": "value_cfs",
+          "type": "float",
+          "description": "Streamflow statistic value (cubic feet per second)"
+        },
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        }
+      ]
+    },
+    "flow_statistics_plot": {
+      "title": "Flow Statistics Plot",
+      "description": "PNG visualization of the flow duration curve and streamflow statistics.",
+      "type": "image/png",
+      "roles": [
+        "thumbnail",
+        "overview"
+      ]
+    },
+    "annual_maxima_series": {
+      "title": "Annual Maxima Series (AMS)",
+      "description": "Parquet file containing the Annual Maxima Series (AMS) for flood frequency analysis. Includes embedded flood frequency estimates (Log-Pearson Type III) for return periods 2, 5, 10, 25, 50, 100, and 500 years in file:values.",
+      "type": "application/x-parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "year",
+          "type": "int",
+          "description": "Water year of the annual peak"
+        },
+        {
+          "name": "peak_va",
+          "type": "float",
+          "description": "Annual maximum peak streamflow (cubic feet per second)"
+        },
+        {
+          "name": "peak_dt",
+          "type": "str",
+          "description": "Date of annual peak (ISO 8601)"
+        },
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        }
+      ]
+    },
+    "ams_plot": {
+      "title": "Annual Maxima Series Plot",
+      "description": "PNG visualization of the annual maximum peak streamflow time series.",
+      "type": "image/png",
+      "roles": [
+        "thumbnail",
+        "overview"
+      ]
+    },
+    "ams_seasons_plot": {
+      "title": "AMS Seasonal Plot",
+      "description": "PNG visualization of the seasonality of annual maximum streamflow events.",
+      "type": "image/png",
+      "roles": [
+        "thumbnail",
+        "overview"
+      ]
+    },
+    "ams_LPIII_plot": {
+      "title": "AMS Log-Pearson Type III Fit Plot",
+      "description": "PNG visualization of the Log-Pearson Type III (LPIII) flood frequency curve fitted to the annual maxima series, per Bulletin 17C methodology.",
+      "type": "image/png",
+      "roles": [
+        "thumbnail",
+        "overview"
+      ]
+    },
+    "rating_curve": {
+      "title": "Rating Curve",
+      "description": "Tabular file containing the USGS stage-discharge rating curve for this gage site. Maps gage height (stage, ft) to discharge (cfs). Accepted formats: CSV, JSON, YAML, TOML, or Excel. File naming convention: {site_no}-rating-curve.{ext}. Source: USGS NWIS Rating Table — https://waterdata.usgs.gov/nwis/measurements/?site_no={site_no}&agency_cd=USGS&format=rdb_rating",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "indep_var",
+          "type": "float",
+          "description": "Independent variable: gage height / stage (ft, NGVD29 or NAVD88)"
+        },
+        {
+          "name": "dep_var",
+          "type": "float",
+          "description": "Dependent variable: discharge (cubic feet per second)"
+        },
+        {
+          "name": "shift",
+          "type": "float",
+          "description": "Shift applied to rating table (ft); 0 when no shift is active"
+        },
+        {
+          "name": "point_type",
+          "type": "str",
+          "description": "Rating point type: M=measured, E=extended beyond observed record"
+        },
+        {
+          "name": "curve_no",
+          "type": "str",
+          "description": "USGS rating number identifying the active rating revision"
+        }
+      ]
+    },
+    "rating_curve_plot": {
+      "title": "Rating Curve Plot",
+      "description": "PNG visualization of the stage-discharge rating curve for this gage site showing the relationship between gage height (ft) and discharge (cfs).",
+      "type": "image/png",
+      "roles": [
+        "thumbnail",
+        "overview"
+      ]
+    },
+    "field_measurements_flow": {
+      "title": "Field Measurements — Discharge",
+      "description": "Tabular file containing USGS discrete field measurements of streamflow discharge (cfs) for this gage site. These are manually-measured values collected during site visits and used to calibrate and verify continuous sensor ratings. Accepted formats: CSV, JSON, YAML, TOML, or Excel. File naming convention: {site_no}-field-measurements-flow.{ext}. Source: USGS NWIS Field Measurements — https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?monitoring-location={site_no}",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        },
+        {
+          "name": "measurement_dt",
+          "type": "str",
+          "description": "Date and time of field measurement (ISO 8601)"
+        },
+        {
+          "name": "discharge_va",
+          "type": "float",
+          "description": "Measured streamflow discharge (cfs)"
+        },
+        {
+          "name": "measured_rating_diff",
+          "type": "float",
+          "description": "Percent difference between measured and rated discharge"
+        },
+        {
+          "name": "measurement_rating_code",
+          "type": "str",
+          "description": "Quality code: E=Excellent, G=Good, F=Fair, P=Poor"
+        },
+        {
+          "name": "control_type_cd",
+          "type": "str",
+          "description": "Channel control conditions at time of measurement"
+        },
+        {
+          "name": "measurement_no",
+          "type": "str",
+          "description": "USGS sequential measurement number for this site"
+        }
+      ]
+    },
+    "field_measurements_stage": {
+      "title": "Field Measurements — Stage",
+      "description": "Tabular file containing USGS discrete field measurements of gage height / stage (ft) for this gage site, collected during site visits. Stage data is used to calibrate continuous gage height sensors and validate the rating curve. Accepted formats: CSV, JSON, YAML, TOML, or Excel. File naming convention: {site_no}-field-measurements-stage.{ext}. Source: USGS NWIS Field Measurements — https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?monitoring-location={site_no}",
+      "type": "text/csv",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "site_no",
+          "type": "str",
+          "description": "USGS station number"
+        },
+        {
+          "name": "measurement_dt",
+          "type": "str",
+          "description": "Date and time of field measurement (ISO 8601)"
+        },
+        {
+          "name": "gage_height_va",
+          "type": "float",
+          "description": "Recorded gage height / stage (ft) at time of measurement"
+        },
+        {
+          "name": "gage_height_cd",
+          "type": "str",
+          "description": "Gage height qualifier code (V=valid, E=estimated)"
+        },
+        {
+          "name": "measurement_no",
+          "type": "str",
+          "description": "USGS sequential measurement number for this site"
+        }
+      ]
+    }
+  },
+  "FFRD:project_title": "trinity",
+  "FFRD:project_start": "2023",
+  "FFRD:project_end": "2025",
+  "FFRD:project_status": "started"
+}

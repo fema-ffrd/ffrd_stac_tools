@@ -1,0 +1,195 @@
+{
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "license",
+    "extent",
+    "links",
+    "FFRD:project_title",
+    "FFRD:project_start",
+    "FFRD:project_end",
+    "FFRD:project_status"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "type": {
+      "type": "string",
+      "const": "Collection"
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "license": {
+      "type": "string"
+    },
+    "providers": {
+      "type": "array"
+    },
+    "extent": {
+      "type": "object",
+      "required": [
+        "spatial",
+        "temporal"
+      ],
+      "properties": {
+        "spatial": {
+          "type": "object",
+          "required": [
+            "bbox"
+          ],
+          "properties": {
+            "bbox": {
+              "type": "array",
+              "items": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        "temporal": {
+          "type": "object",
+          "required": [
+            "interval"
+          ],
+          "properties": {
+            "interval": {
+              "type": "array"
+            }
+          }
+        }
+      }
+    },
+    "summaries": {
+      "type": "object"
+    },
+    "item_assets": {
+      "type": "object",
+      "description": "Asset definitions shared across all gage items",
+      "properties": {
+        "flow_stats": {
+          "type": "object"
+        },
+        "flow_statistics_plot": {
+          "type": "object"
+        },
+        "annual_maxima_series": {
+          "type": "object"
+        },
+        "ams_plot": {
+          "type": "object"
+        },
+        "ams_seasons_plot": {
+          "type": "object"
+        },
+        "ams_LPIII_plot": {
+          "type": "object"
+        },
+        "rating_curve": {
+          "type": "object"
+        },
+        "rating_curve_plot": {
+          "type": "object"
+        },
+        "field_measurements_flow": {
+          "type": "object"
+        },
+        "field_measurements_stage": {
+          "type": "object"
+        }
+      }
+    },
+    "assets": {
+      "type": "object"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rel",
+          "href"
+        ],
+        "properties": {
+          "rel": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+          }
+        },
+        {
+          "contains": {
+            "const": "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+          }
+        }
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "sci:citation": {
+      "type": "string"
+    },
+    "FFRD:project_title": {
+      "type": "string",
+      "description": "FFRD watershed project name"
+    },
+    "FFRD:project_start": {
+      "type": "string",
+      "description": "Project start year"
+    },
+    "FFRD:project_end": {
+      "type": "string",
+      "description": "Project end year"
+    },
+    "FFRD:project_status": {
+      "type": "string",
+      "enum": [
+        "not-started",
+        "started",
+        "complete"
+      ],
+      "description": "Current FFRD project status"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FFRD USGS Gages STAC Collection Schema",
+  "description": "JSON Schema for the FFRD USGS Streamflow Gages STAC Collection. The collection aggregates all gage Feature items for a single FFRD watershed project."
+}

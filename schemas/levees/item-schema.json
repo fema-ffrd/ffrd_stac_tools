@@ -1,0 +1,837 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/levees/item-schema.json",
+  "title": "FFRD Levee STAC Item Schema",
+  "description": "JSON Schema for FFRD Levee STAC Feature items sourced from the USACE National Levee Database (NLD). Items are direct children of the levees catalog (no intermediate collection). Each levee item consolidates NLD system metadata, segment geometry, leveed area polygons, risk assessments, inspection records, structural characteristics, and modeling guidance.",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "stac_extensions",
+    "type",
+    "id",
+    "geometry",
+    "bbox",
+    "properties",
+    "assets",
+    "links"
+  ],
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "type": {
+      "type": "string",
+      "const": "Feature"
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+          }
+        },
+        {
+          "contains": {
+            "const": "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+          }
+        }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^levee-nld-"
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "const": "Point"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "bbox": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "number"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/link" },
+      "allOf": [
+        {
+          "contains": { "properties": { "rel": { "const": "root" } }, "required": ["rel"] }
+        },
+        {
+          "contains": { "properties": { "rel": { "const": "self" } }, "required": ["rel"] }
+        },
+        {
+          "contains": { "properties": { "rel": { "const": "parent" } }, "required": ["rel"] }
+        }
+      ],
+      "description": "Navigation links. Must include root (catalog), parent (catalog), and self."
+    },
+    "properties": {
+      "type": "object",
+      "required": [
+        "title",
+        "datetime",
+        "created",
+        "updated",
+        "version",
+        "nld:system_id",
+        "nld:system_name",
+        "nld:waterway",
+        "nld:primary_purpose",
+        "nld:operational_status",
+        "nld:state",
+        "FFRD:project_title",
+        "FFRD:project_start",
+        "FFRD:project_end",
+        "FFRD:project_status"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "datetime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start_datetime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end_datetime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "string"
+        },
+        "proj:epsg": {
+          "type": "integer"
+        },
+        "nld:system_id": {
+          "type": "string"
+        },
+        "nld:system_name": {
+          "type": "string"
+        },
+        "nld:location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:waterway": {
+          "type": "string"
+        },
+        "nld:flood_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:system_length_miles": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nld:levee_length_miles": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nld:floodwall_length_miles": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nld:leveed_area_sqmi": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nld:population_protected": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nld:structures_protected": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nld:financial_risk": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "nld:is_federal": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "nld:is_usace": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "nld:owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:sponsor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:sponsor_types": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:sponsor_roles": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:responsible_organization": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:authorization_category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:primary_purpose": {
+          "type": "string"
+        },
+        "nld:operational_status": {
+          "type": "string"
+        },
+        "nld:accredited": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "nld:fema_accreditation_rating": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:fema_accreditation_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:lsac_rating": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:rip_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:overtopping_ace": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:overtopping_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:system_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:segment_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nld:state": {
+          "type": "string"
+        },
+        "nld:counties": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "nld:city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:congressional_districts": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:fema_region": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:usace_district": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:usace_division": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:huc4": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:data_updated": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:last_edited": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:floodplain_management": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:people_breakdown_am": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nld:people_breakdown_pm": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nld:building_breakdown": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:structure_breakdown": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:communities_breakdown": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nld:crop_breakdown": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "FFRD:project_title": {
+          "type": "string",
+          "description": "FFRD watershed project name"
+        },
+        "FFRD:project_start": {
+          "type": "string",
+          "description": "Project start year"
+        },
+        "FFRD:project_end": {
+          "type": "string",
+          "description": "Project end year"
+        },
+        "FFRD:project_status": {
+          "type": "string",
+          "enum": [
+            "not-started",
+            "started",
+            "complete"
+          ],
+          "description": "Current FFRD project status"
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "nld_system_info"
+      ],
+      "properties": {
+        "nld_system_info": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "NLD system metadata"
+        },
+        "nld_segments": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Individual levee segments"
+        },
+        "nld_route": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Spatial route / alignment"
+        },
+        "nld_leveed_areas": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Leveed area polygons"
+        },
+        "nld_leveed_areas_geojson": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Leveed area GeoJSON"
+        },
+        "nld_external_risk": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "External risk inventory"
+        },
+        "nld_high_level_risk": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "High-level risk assessment"
+        },
+        "nld_screenings": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Screening inspection records"
+        },
+        "structural_information": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Physical structural characteristics"
+        },
+        "risk_data": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Risk assessment data"
+        },
+        "segments_geojson": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Segments GeoJSON"
+        },
+        "protected_area_boundary": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Protected area boundary"
+        },
+        "inspection_summary": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Inspection summary report"
+        },
+        "modeling_guidance": {
+          "type": "object",
+          "required": [
+            "href",
+            "type",
+            "title",
+            "roles"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "FFRD levee modeling job aid"
+        }
+      }
+    }
+  }
+}

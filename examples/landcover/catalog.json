@@ -1,0 +1,96 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Catalog",
+  "id": "ffrd-landcover-catalog",
+  "title": "FFRD Land Cover Catalog",
+  "description": "A comprehensive catalog of Land Cover datasets for the Future of Flood Risk Detection (FFRD) digital asset management framework. Each STAC item represents a complete land cover dataset assembly for one FFRD project and HU4 watershed, consolidating provenance documentation, production classification rasters (full and low resolution), Manning's roughness classification lookup tables, and web-optimized mapping tiles into a single discoverable record. Land cover data is used to derive Manning's roughness coefficients for HEC-RAS hydraulic and HEC-HMS hydrologic modeling.",
+  "keywords": [
+    "Land Cover",
+    "NLCD",
+    "National Land Cover Database",
+    "Anderson Classification",
+    "Roughness Coefficients",
+    "Manning's n",
+    "FFRD",
+    "Flood Risk",
+    "Hydraulic Modeling",
+    "Hydrologic Modeling"
+  ],
+  "license": "proprietary",
+  "providers": [
+    {
+      "name": "Future of Flood Risk Detection (FFRD)",
+      "roles": [
+        "licensor",
+        "producer",
+        "processor"
+      ],
+      "url": "https://example.com/ffrd"
+    },
+    {
+      "name": "Multi-Resolution Land Characteristics Consortium (MRLC)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.mrlc.gov/"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2001-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "version": "1.0.0",
+  "sci:citation": "Future of Flood Risk Detection (FFRD) (2026). FFRD Land Cover Catalog: NLCD and Custom Classifications for Hydraulic Modeling. Version 1.0.0.",
+  "sci:publications": [
+    {
+      "citation": "FFRD Remote Sensing Team (2025). FFRD Job Aid: Land Cover Classification and Processing Standards. Future of Flood Risk Detection."
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "conformsTo": [
+    "https://api.stacspec.org/v1.0.0/core"
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "FFRD Land Cover Catalog"
+    },
+    {
+      "rel": "self",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "FFRD Land Cover Catalog"
+    },
+    {
+      "rel": "child",
+      "href": "./landcover-trinity-1201/item.json",
+      "type": "application/json",
+      "title": "Land Cover Datasets - San Jacinto (HU4 1201)"
+    }
+  ],
+  "FFRD:project_title": "trinity",
+  "FFRD:project_start": "2023",
+  "FFRD:project_end": "2025",
+  "FFRD:project_status": "started"
+}

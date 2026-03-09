@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fema-ffrd/ffrd_stac_tools/refs/heads/dev/schemas/terrain/catalog-schema.json",
+  "title": "FFRD Terrain Catalog Schema",
+  "description": "JSON Schema for validating the FFRD Terrain STAC Catalog. The catalog uses a flat, project-per-item architecture — each child link points directly to a terrain Feature item (terrain-{project}-{hu4}/item.json) rather than an intermediate collection. Each item consolidates production DEMs, mapping DEMs, provenance documentation, validation results, and processing data as assets.",
+  "type": "object",
+  "required": [
+    "stac_version",
+    "type",
+    "id",
+    "description",
+    "links",
+    "stac_extensions",
+    "version",
+    "FFRD:project_title",
+    "FFRD:project_start",
+    "FFRD:project_end",
+    "FFRD:project_status"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "stac_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "STAC specification version"
+    },
+    "type": {
+      "type": "string",
+      "const": "Catalog",
+      "description": "STAC object type"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^ffrd-terrain",
+      "description": "Catalog identifier. Must begin with 'ffrd-terrain'."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title of the catalog"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Detailed description of the catalog"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Keywords describing the catalog content"
+    },
+    "license": {
+      "type": "string",
+      "description": "License of the data"
+    },
+    "providers": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/provider" },
+      "description": "Organizations that produced, processed, or licensed the data."
+    },
+    "extent": {
+      "$ref": "definitions.json#/$defs/extent",
+      "description": "Spatial and temporal extent of the catalog."
+    },
+    "version": {
+      "type": "string",
+      "description": "Catalog version (version STAC extension field)."
+    },
+    "sci:citation": {
+      "type": "string",
+      "description": "Preferred citation string (scientific extension)."
+    },
+    "sci:publications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citation"],
+        "properties": { "citation": { "type": "string" } }
+      },
+      "description": "Related publications (scientific extension)."
+    },
+    "stac_extensions": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "description": "STAC extension URIs in use. Must include version and scientific extensions.",
+      "allOf": [
+        { "contains": { "const": "https://stac-extensions.github.io/version/v1.2.0/schema.json" } },
+        { "contains": { "const": "https://stac-extensions.github.io/scientific/v1.0.0/schema.json" } }
+      ]
+    },
+    "conformsTo": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "description": "STAC API conformance classes."
+    },
+    "links": {
+      "type": "array",
+      "items": { "$ref": "definitions.json#/$defs/link" },
+      "allOf": [
+        {
+          "contains": {
+            "properties": { "rel": { "const": "root" } },
+            "required": ["rel"]
+          },
+          "description": "Must have a root link."
+        },
+        {
+          "contains": {
+            "properties": { "rel": { "const": "self" } },
+            "required": ["rel"]
+          },
+          "description": "Must have a self link."
+        },
+        {
+          "contains": {
+            "properties": {
+              "rel":  { "const": "child" },
+              "href": { "pattern": "terrain-[a-z0-9-]+/item\\.json$" }
+            },
+            "required": ["rel", "href"]
+          },
+          "description": "Must have at least one child link pointing directly to a terrain Feature item (terrain-{project}-{hu4}/item.json)."
+        }
+      ],
+      "description": "Navigation links. Child links point directly to terrain Feature items following the pattern terrain-{project}-{hu4}/item.json."
+    },
+    "FFRD:project_title": {
+      "type": "string",
+      "description": "FFRD project name (e.g. 'trinity')."
+    },
+    "FFRD:project_start": {
+      "type": "string",
+      "description": "Year the FFRD project started."
+    },
+    "FFRD:project_end": {
+      "type": "string",
+      "description": "Expected year the FFRD project ends."
+    },
+    "FFRD:project_status": {
+      "type": "string",
+      "enum": ["not-started", "started", "complete"],
+      "description": "Current status of the FFRD project."
+    }
+  }
+}
